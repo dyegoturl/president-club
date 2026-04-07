@@ -1,0 +1,2502 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" id="meta-theme" content="#0c0c0f">
+<title>President Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@700;800&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@700;800&display=swap"></noscript>
+<style>
+/* ── DESIGN TOKENS ─────────────────────────────────────── */
+:root {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Sora', system-ui, sans-serif;
+  --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 20px; --r-pill: 999px;
+  --ease: cubic-bezier(.25,.46,.45,.94);
+  --dur: 160ms;
+}
+
+/* ── DARK THEME ──────────────────────────────────────────── */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg:        #0c0c0f;
+  --surface:   #141418;
+  --surface2:  #1c1c22;
+  --surface3:  #252530;
+  --border:    #2e2e3a;
+  --border2:   #3e3e52;
+  --text:      #f2f2fa;
+  --text2:     #9898b8;   /* 5.5:1 on surface */
+  --text3:     #58587a;   /* used for decorative only */
+  --accent:    #e8c547;
+  --accent2:   #f5d96a;
+  --accentbg:  rgba(232,197,71,.10);
+  --accentbdr: rgba(232,197,71,.35);
+  --green:     #36d972;
+  --greenbg:   rgba(54,217,114,.10);
+  --greenbdr:  rgba(54,217,114,.35);
+  --red:       #e85252;
+  --redbg:     rgba(232,82,82,.10);
+  --redbdr:    rgba(232,82,82,.35);
+  --blue:      #5292e8;
+  --bluebg:    rgba(82,146,232,.10);
+  --bluebdr:   rgba(82,146,232,.35);
+  --purple:    #9272e8;
+  --purplebg:  rgba(146,114,232,.10);
+  --purplebdr: rgba(146,114,232,.35);
+  --shadow:    0 4px 28px rgba(0,0,0,.45);
+  --shadow-sm: 0 2px 10px rgba(0,0,0,.32);
+}
+
+/* ── LIGHT THEME ─────────────────────────────────────────── */
+[data-theme="light"] .lb-pos.silver { color: #555580; }
+[data-theme="light"] {
+  color-scheme: light;
+  --bg:        #f2f2f6;
+  --surface:   #ffffff;
+  --surface2:  #f5f5f9;
+  --surface3:  #ebebf2;
+  --border:    #dcdce8;
+  --border2:   #c8c8d8;
+  --text:      #0e0e18;   /* 19:1 on white */
+  --text2:     #52526e;   /* 7.2:1 on white */
+  --text3:     #8888a8;   /* 3:1 on white — decorative only */
+  --accent:    #9a7006;   /* 5.2:1 on white — AA large + UI */
+  --accent2:   #b88c12;
+  --accentbg:  rgba(154,112,6,.10);
+  --accentbdr: rgba(154,112,6,.40);
+  --green:     #167a40;   /* 5.1:1 on white */
+  --greenbg:   rgba(22,122,64,.10);
+  --greenbdr:  rgba(22,122,64,.40);
+  --red:       #b82424;   /* 6.2:1 on white */
+  --redbg:     rgba(184,36,36,.08);
+  --redbdr:    rgba(184,36,36,.38);
+  --blue:      #1850b4;   /* 7:1 on white */
+  --bluebg:    rgba(24,80,180,.08);
+  --bluebdr:   rgba(24,80,180,.38);
+  --purple:    #5030aa;   /* 7.2:1 on white */
+  --purplebg:  rgba(80,48,170,.08);
+  --purplebdr: rgba(80,48,170,.38);
+  --shadow:    0 4px 24px rgba(0,0,0,.08);
+  --shadow-sm: 0 1px 6px rgba(0,0,0,.07);
+}
+
+/* ── RESET & BASE ────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { height: 100%; overflow: hidden; background: var(--bg); }
+body { height: 100%; overflow: hidden; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  overscroll-behavior: none;
+}
+* { -webkit-font-smoothing: antialiased; }
+select { background-color: var(--surface2); color: var(--text); }
+
+/* ── LAYOUT ──────────────────────────────────────────────── */
+.content { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; background: var(--bg); }
+.inner { max-width: 640px; margin: 0 auto; padding: 20px 20px 130px; background: var(--bg); min-height: 100%; }
+.scr { display: none; background: var(--bg); }
+.scr.on { display: block; }
+
+/* ── HEADER ──────────────────────────────────────────────── */
+.hdr {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  height: 56px;
+  display: flex;
+  align-items: center;
+  padding: 0 8px 0 4px;
+  gap: 4px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 50;
+}
+.hdr-back {
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  background: none; border: none; cursor: pointer;
+  color: var(--text2); border-radius: var(--r-md);
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+  flex-shrink: 0;
+}
+.hdr-back:hover { background: var(--surface2); color: var(--text); }
+.hdr-back:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hdr-logo {
+  display: flex; align-items: center; gap: 8px; padding: 0 8px;
+  font-family: var(--font-display); font-size: .95rem; font-weight: 800;
+  color: var(--text); letter-spacing: -.02em; flex: 1;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.hdr-logo-icon { color: var(--accent); flex-shrink: 0; }
+.hdr-theme {
+  width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;
+  background: none; border: 1px solid var(--border); border-radius: var(--r-md);
+  color: var(--text2); cursor: pointer;
+  transition: background var(--dur), color var(--dur), border-color var(--dur);
+  flex-shrink: 0;
+}
+.hdr-theme:hover { background: var(--surface2); color: var(--text); }
+.hdr-theme:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ── BOTTOM NAV ──────────────────────────────────────────── */
+.bnav {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  display: flex;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+  z-index: 100;
+  box-shadow: 0 -1px 0 var(--border);
+}
+.bn {
+  flex: 1; background: none; border: none;
+  color: var(--text3); cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 10px 2px 8px;
+  font-family: var(--font-sans); font-size: .62rem; font-weight: 600;
+  letter-spacing: .03em; text-transform: uppercase;
+  transition: color var(--dur) var(--ease), background var(--dur) var(--ease);
+  position: relative; min-width: 0;
+}
+.bn:hover { color: var(--text2); }
+.bn.on { color: var(--accent); }
+.bn.on::before {
+  content: ''; position: absolute; top: 0; left: 20%; right: 20%;
+  height: 2px; background: var(--accent); border-radius: 0 0 2px 2px;
+}
+.bn:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.bn-icon { line-height: 0; }
+
+/* ── TYPOGRAPHY ──────────────────────────────────────────── */
+.pg-eyebrow {
+  font-size: .7rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 4px; display: flex; align-items: center; gap: 8px;
+}
+.pg-eyebrow::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.pg-title {
+  font-family: var(--font-display); font-size: clamp(1.55rem, 4vw, 2.1rem); font-weight: 800;
+  letter-spacing: -.04em; color: var(--text); margin-bottom: 4px;
+  text-wrap: balance; line-height: 1.15;
+}
+.pg-sub { font-size: .8rem; color: var(--text2); margin-bottom: 24px; }
+.sec-label {
+  font-size: .68rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--text3); margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+}
+.sec-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+/* ── CARDS / SURFACES ────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  padding: 20px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-sm);
+}
+.card-sm { padding: 14px 16px; border-radius: var(--r-lg); }
+
+/* ── BUTTONS ─────────────────────────────────────────────── */
+.btn-primary {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; padding: 16px 20px;
+  background: var(--accent); color: #0a0a0c;
+  border: none; border-radius: var(--r-lg);
+  font-family: var(--font-sans); font-weight: 700; font-size: .95rem;
+  letter-spacing: -.01em; cursor: pointer;
+  transition: transform var(--dur) var(--ease), filter var(--dur) var(--ease);
+}
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-primary:active { transform: scale(.97); }
+.btn-primary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.btn-secondary {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; padding: 14px 20px;
+  background: var(--surface2); color: var(--text);
+  border: 1px solid var(--border); border-radius: var(--r-lg);
+  font-family: var(--font-sans); font-weight: 600; font-size: .9rem;
+  cursor: pointer;
+  transition: background var(--dur), border-color var(--dur), transform var(--dur) var(--ease);
+}
+.btn-secondary:hover { background: var(--surface3); border-color: var(--border2); }
+.btn-secondary:active { transform: scale(.97); }
+.btn-secondary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.btn-ghost {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; padding: 14px 20px;
+  background: transparent; color: var(--text2);
+  border: 1px solid var(--border); border-radius: var(--r-lg);
+  font-family: var(--font-sans); font-weight: 600; font-size: .88rem;
+  cursor: pointer;
+  transition: background var(--dur), color var(--dur), transform var(--dur) var(--ease);
+}
+.btn-ghost:hover { background: var(--surface2); color: var(--text); }
+.btn-ghost:active { transform: scale(.97); }
+.btn-ghost:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.btn-green { background: var(--green); color: #fff; }
+.btn-green:hover { filter: brightness(1.1); }
+.btn-purple { background: var(--purple); color: #fff; }
+.btn-purple:hover { filter: brightness(1.1); }
+.btn-red { background: var(--red); color: #fff; }
+
+/* Inline small buttons */
+.ibtn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 12px; border-radius: var(--r-sm);
+  border: 1px solid var(--border); background: var(--surface2);
+  color: var(--text2); font-family: var(--font-sans); font-size: .75rem; font-weight: 600;
+  cursor: pointer; white-space: nowrap;
+  transition: background var(--dur), color var(--dur), border-color var(--dur), transform var(--dur);
+}
+.ibtn:hover { background: var(--surface3); color: var(--text); border-color: var(--border2); }
+.ibtn:active { transform: scale(.96); }
+.ibtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ibtn.accent { background: var(--accentbg); color: var(--accent); border-color: var(--accent); }
+.ibtn.green { background: var(--greenbg); color: var(--green); border-color: var(--green); }
+.ibtn.blue { background: var(--bluebg); color: var(--blue); border-color: var(--blue); }
+.ibtn.red { background: var(--redbg); color: var(--red); border-color: var(--red); }
+.ibtn.danger { background: transparent; color: var(--red); border-color: var(--redbdr); }
+.ibtn.danger:hover { background: var(--redbg); border-color: var(--red); }
+
+/* ── INPUTS ──────────────────────────────────────────────── */
+.field { margin-bottom: 16px; }
+.field-label {
+  display: block; font-size: .72rem; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--text2); margin-bottom: 6px;
+}
+input[type=text], input[type=number] {
+  width: 100%; padding: 12px 15px;
+  background: var(--surface2); border: 1.5px solid var(--border2);
+  border-radius: var(--r-md); color: var(--text);
+  font-family: var(--font-sans); font-size: .95rem; outline: none;
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accentbg); }
+input::placeholder { color: var(--text3); }
+.edit-input {
+  background: var(--surface2); border: 1.5px solid var(--accent);
+  border-radius: var(--r-sm); color: var(--text);
+  font-family: var(--font-sans); font-size: .9rem; padding: 5px 10px; outline: none;
+  box-shadow: 0 0 0 3px var(--accentbg);
+}
+
+/* ── LIST ITEMS ──────────────────────────────────────────── */
+.list-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-xl); padding: 16px 18px;
+  margin-bottom: 10px; display: flex; align-items: center; gap: 14px;
+  cursor: pointer; position: relative; overflow: hidden;
+  transition: border-color var(--dur) var(--ease), transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+.list-item:hover { border-color: var(--border2); box-shadow: var(--shadow); transform: translateY(-1px); }
+.list-item:active { transform: scale(.99); }
+.list-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.list-item .chevron { color: var(--text3); flex-shrink: 0; margin-left: auto; }
+.list-item.live { border-color: var(--purple); }
+.list-item.live::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--purple); }
+.item-body { flex: 1; min-width: 0; }
+.item-title { font-weight: 600; font-size: .95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text); }
+.item-sub { font-size: .75rem; color: var(--text2); margin-top: 2px; }
+button.list-item { color: var(--text); }
+
+/* ── AVATAR ──────────────────────────────────────────────── */
+.av {
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-weight: 700; color: #0a0a0c; flex-shrink: 0; line-height: 1;
+}
+.av-lg { width: 44px; height: 44px; font-size: 1.1rem; }
+.av-md { width: 34px; height: 34px; font-size: .9rem; }
+.av-sm { width: 26px; height: 26px; font-size: .72rem; }
+.av-xs { width: 20px; height: 20px; font-size: .6rem; }
+
+/* ── TAGS / CHIPS ────────────────────────────────────────── */
+.chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: var(--r-pill); padding: 4px 10px;
+  font-size: .73rem; font-weight: 500; color: var(--text2);
+}
+.chip-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+/* Badge */
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 8px; border-radius: var(--r-pill);
+  font-size: .65rem; font-weight: 700; letter-spacing: .04em; white-space: nowrap;
+}
+.badge.gold   { background: var(--accentbg);  color: var(--accent);  border: 1px solid var(--accentbdr);  }
+.badge.green  { background: var(--greenbg);   color: var(--green);   border: 1px solid var(--greenbdr);   }
+.badge.red    { background: var(--redbg);     color: var(--red);     border: 1px solid var(--redbdr);     }
+.badge.blue   { background: var(--bluebg);    color: var(--blue);    border: 1px solid var(--bluebdr);    }
+.badge.purple { background: var(--purplebg);  color: var(--purple);  border: 1px solid var(--purplebdr);  }
+.badge.muted  { background: var(--surface3);  color: var(--text2);   border: 1px solid var(--border);     }
+
+/* ── STATS ROW ───────────────────────────────────────────── */
+.stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px; }
+.stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 14px 12px; text-align: center; box-shadow: var(--shadow-sm); }
+.stat-v { font-family: var(--font-display); font-size: 2rem; font-weight: 800; color: var(--text); letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.stat-l { font-size: .62rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text3); margin-top: 4px; }
+
+/* ── COLOR PICKER ────────────────────────────────────────── */
+.color-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.color-opt {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 3px solid transparent; cursor: pointer;
+  transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease);
+  outline: none;
+}
+.color-opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.color-opt.on { border-color: var(--text); transform: scale(1.2); }
+
+/* ── PLAYER PICKER PILLS ─────────────────────────────────── */
+.pill-grid { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+.pill {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--surface2); border: 1.5px solid var(--border);
+  border-radius: var(--r-pill); padding: 7px 14px;
+  cursor: pointer; font-size: .85rem; font-weight: 500;
+  transition: all var(--dur) var(--ease); user-select: none;
+}
+.pill input { display: none; }
+.pill.on { background: var(--greenbg); border-color: var(--green); color: var(--green); }
+.pill-check {
+  width: 16px; height: 16px; border-radius: 50%;
+  border: 1.5px solid var(--border2); display: flex;
+  align-items: center; justify-content: center; transition: all var(--dur);
+}
+.pill.on .pill-check { background: var(--green); border-color: var(--green); color: #fff; }
+
+/* ── DECK STEPPER ────────────────────────────────────────── */
+.stepper { display: flex; align-items: center; gap: 0; background: var(--surface2); border: 1px solid var(--border); border-radius: var(--r-md); overflow: hidden; width: fit-content; }
+.step-btn {
+  width: 40px; height: 40px; background: none; border: none; cursor: pointer;
+  color: var(--text2); font-size: 1.2rem; display: flex; align-items: center; justify-content: center;
+  transition: background var(--dur), color var(--dur);
+}
+.step-btn:hover { background: var(--surface3); color: var(--text); }
+.step-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.step-val { font-family: var(--font-display); font-size: 1.2rem; font-weight: 800; color: var(--accent); padding: 0 12px; min-width: 48px; text-align: center; font-variant-numeric: tabular-nums; }
+
+/* ── FINISH STRIP ────────────────────────────────────────── */
+.finish-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px; background: var(--surface2); border-radius: var(--r-lg);
+  margin-bottom: 7px; border: 1px solid var(--border);
+}
+.f-pos { font-family: var(--font-display); font-size: 1.4rem; font-weight: 800; min-width: 28px; text-align: center; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.f-info { flex: 1; min-width: 0; }
+.f-name { font-weight: 600; font-size: .92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.f-role { font-size: .68rem; color: var(--text2); margin-top: 1px; }
+.f-pts { font-family: var(--font-display); font-size: 1rem; font-weight: 800; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+.f-undo {
+  width: 32px; height: 32px; background: none; border: 1px solid var(--border);
+  border-radius: var(--r-sm); color: var(--text3); cursor: pointer;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  transition: background var(--dur), color var(--dur), border-color var(--dur);
+}
+.f-undo:hover { background: var(--redbg); border-color: var(--red); color: var(--red); }
+.f-undo:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ── WINNER GRID ─────────────────────────────────────────── */
+.winner-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; margin-bottom: 14px; }
+.winner-btn {
+  background: var(--surface2); border: 1.5px solid var(--border); border-radius: var(--r-lg);
+  padding: 12px 8px; text-align: center; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 7px;
+  transition: all var(--dur) var(--ease);
+}
+.winner-btn:hover { border-color: var(--border2); background: var(--surface3); }
+.winner-btn.selected { border-color: var(--accent); background: var(--accentbg); }
+.winner-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wbn { font-size: .8rem; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+
+/* ── CARD PICKER ─────────────────────────────────────────── */
+.card-picker { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.crd {
+  background: var(--surface2); border: 1.5px solid var(--border); border-radius: var(--r-sm);
+  color: var(--text); font-family: var(--font-display); font-size: .9rem; font-weight: 700;
+  padding: 8px 11px; cursor: pointer; letter-spacing: -.02em;
+  transition: all var(--dur) var(--ease);
+}
+.crd:hover { border-color: var(--border2); background: var(--surface3); }
+.crd.on-rank { background: var(--accentbg); border-color: var(--accent); color: var(--accent); }
+.crd.on-mult { background: var(--purplebg); border-color: var(--purple); color: var(--purple); }
+.crd:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ── ROUND ROWS ──────────────────────────────────────────── */
+.round-row {
+  display: flex; align-items: center; gap: 9px;
+  padding: 8px 12px; background: var(--surface2); border-radius: var(--r-md);
+  margin-bottom: 5px; border: 1px solid var(--border);
+}
+.r-n { font-size: .62rem; color: var(--text3); min-width: 26px; font-variant-numeric: tabular-nums; }
+.r-card {
+  font-size: .7rem; font-weight: 700; color: var(--accent);
+  background: var(--accentbg); padding: 2px 8px; border-radius: var(--r-sm);
+  border: 1px solid var(--accentbdr);
+}
+.r-undo {
+  background: none; border: none; color: var(--text3); cursor: pointer;
+  padding: 3px; border-radius: 4px; margin-left: auto;
+  transition: color var(--dur); display: flex; align-items: center;
+}
+.r-undo:hover { color: var(--red); }
+.r-undo:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ── TABS (mesa) ─────────────────────────────────────────── */
+.tab-row {
+  display: flex; background: var(--surface2); border: 1px solid var(--border);
+  border-radius: var(--r-lg); overflow: hidden; margin-bottom: 20px;
+}
+.tab-btn {
+  flex: 1; background: none; border: none; color: var(--text2);
+  font-family: var(--font-sans); font-size: .8rem; font-weight: 600;
+  padding: 11px 8px; cursor: pointer; letter-spacing: .01em;
+  transition: background var(--dur), color var(--dur);
+}
+.tab-btn:hover { color: var(--text); }
+.tab-btn.on { background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm); border-radius: var(--r-md); }
+.tab-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+/* ── LEADERBOARD ─────────────────────────────────────────── */
+.lb-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 16px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-xl); margin-bottom: 8px; position: relative; overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.lb-row.first::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--accent); }
+.lb-pos { font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; min-width: 32px; text-align: center; color: var(--text3); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.lb-pos.gold { color: var(--accent); }
+.lb-pos.silver { color: #7878a8; }
+.lb-pos.bronze { color: #c07840; }
+.lb-info { flex: 1; min-width: 0; }
+.lb-name { font-weight: 700; font-size: .95rem; }
+.lb-meta { font-size: .7rem; color: var(--text2); margin-top: 2px; font-variant-numeric: tabular-nums; }
+.lb-pts { font-family: var(--font-display); font-size: 1.8rem; font-weight: 800; color: var(--text); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.lb-pts-l { font-size: .58rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--text3); text-align: right; }
+
+/* ── HISTORY ─────────────────────────────────────────────── */
+.hist-game { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-xl); margin-bottom: 8px; overflow: hidden; box-shadow: var(--shadow-sm); }
+.hist-hdr { display: flex; align-items: center; gap: 12px; padding: 14px 16px; cursor: pointer; transition: background var(--dur); }
+.hist-hdr:hover { background: var(--surface2); }
+.hist-hdr:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.hist-body { display: none; padding: 0 16px 14px; border-top: 1px solid var(--border); }
+.hist-body.on { display: block; }
+.hist-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 12px; }
+
+/* ── SEATING BANNER ──────────────────────────────────────── */
+.seat-banner {
+  display: none; background: var(--purplebg);
+  border-bottom: 1.5px solid var(--purple);
+  padding: 10px 16px; position: sticky; top: 56px; z-index: 40; left: 0; right: 0;
+}
+.seat-banner.on { display: block; }
+.seat-title { font-size: .65rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--purple); margin-bottom: 7px; display: flex; align-items: center; gap: 6px; }
+.seat-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.seat-chip {
+  display: flex; align-items: center; gap: 5px;
+  background: var(--purplebg);
+  border: 1px solid var(--purplebdr);
+  border-radius: var(--r-pill); padding: 4px 10px;
+  font-size: .75rem; font-weight: 600;
+}
+.seat-n { color: var(--purple); font-variant-numeric: tabular-nums; min-width: 14px; }
+
+/* ── LEFT-TOGGLE ─────────────────────────────────────────── */
+.left-toggle {
+  display: none; align-items: center; gap: 12px;
+  background: var(--surface2); border: 1.5px solid var(--border);
+  border-radius: var(--r-lg); padding: 13px 15px; margin-bottom: 14px;
+  cursor: pointer; transition: background var(--dur), border-color var(--dur);
+}
+.left-toggle.on { background: var(--greenbg); border-color: var(--green); }
+.left-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lt-check {
+  width: 24px; height: 24px; border-radius: 50%;
+  border: 2px solid var(--border2); display: flex; align-items: center;
+  justify-content: center; flex-shrink: 0; color: transparent;
+  transition: all var(--dur) var(--ease);
+}
+.left-toggle.on .lt-check { background: var(--green); border-color: var(--green); color: #fff; }
+
+/* ── POINTS TABLE ────────────────────────────────────────── */
+.pts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 14px; }
+.pts-cell {
+  background: var(--surface2); border: 1px solid var(--border); border-radius: var(--r-md);
+  padding: 10px 13px; display: flex; justify-content: space-between; align-items: center;
+  font-size: .83rem; color: var(--text);
+}
+.pts-val { font-family: var(--font-display); font-size: 1rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+/* ── GAME TABLE ──────────────────────────────────────────── */
+.gtable { width: 100%; border-collapse: collapse; font-size: .75rem; }
+.gtable th { background: var(--surface2); color: var(--text2); font-size: .62rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 9px 10px; text-align: center; border: 1px solid var(--border); min-width: 60px; white-space: nowrap; }
+.gtable th:first-child { text-align: left; }
+.gtable td { padding: 9px 10px; border: 1px solid var(--border); text-align: center; vertical-align: middle; }
+.gtable td:first-child { text-align: left; font-weight: 600; }
+.gtable tr:nth-child(even) td { background: var(--surface2); }
+.gtable tr:nth-child(odd) td { background: var(--surface); }
+.gtable .pos-cell { font-family: var(--font-display); font-size: 1.1rem; font-weight: 800; }
+
+/* ── EMPTY STATE ─────────────────────────────────────────── */
+.empty-state { text-align: center; padding: 60px 24px; }
+.empty-icon { color: var(--accent); margin-bottom: 20px; opacity: .9; }
+.empty-title { font-family: var(--font-display); font-size: 1.7rem; font-weight: 800; letter-spacing: -.04em; color: var(--text); margin-bottom: 8px; text-wrap: balance; }
+.empty-body { font-size: .88rem; color: var(--text2); line-height: 1.6; margin-bottom: 32px; max-width: 280px; margin-inline: auto; }
+
+/* ── INLINE CONFIRM ──────────────────────────────────────── */
+.inline-confirm {
+  background: var(--redbg); border: 1.5px solid var(--red); border-radius: var(--r-lg);
+  padding: 13px 15px; margin-top: 10px; display: flex; align-items: center; gap: 10px;
+  animation: slide-in .15s var(--ease);
+}
+.inline-confirm p { flex: 1; font-size: .85rem; color: var(--red); font-weight: 500; }
+
+/* ── TOAST ───────────────────────────────────────────────── */
+.toast {
+  position: fixed; bottom: 90px; left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--text); color: var(--bg);
+  font-weight: 700; font-size: .82rem;
+  padding: 11px 20px; border-radius: var(--r-pill);
+  opacity: 0; pointer-events: none;
+  transition: opacity .2s var(--ease), transform .2s var(--ease);
+  z-index: 999; white-space: nowrap;
+  box-shadow: var(--shadow);
+}
+.toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ── DIVIDER ─────────────────────────────────────────────── */
+.divider { height: 1px; background: var(--border); margin: 18px 0; }
+
+/* ── ANIMATIONS ──────────────────────────────────────────── */
+@keyframes slide-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  .pulse { animation: none; box-shadow: 0 0 0 2px var(--purple); }
+}
+
+/* ── LIVE PULSE ──────────────────────────────────────────── */
+.pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--purple); box-shadow: 0 0 0 0 var(--purple); animation: pulse-ring 1.5s ease-in-out infinite; flex-shrink: 0; }
+@keyframes pulse-ring { 0%{box-shadow:0 0 0 0 rgba(146,114,232,.5)} 70%{box-shadow:0 0 0 8px transparent} 100%{box-shadow:0 0 0 0 transparent} }
+@media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+
+/* ── RULES SCREEN ────────────────────────────────────────── */
+.rules-section { margin-bottom: 28px; }
+.rules-h2 {
+  font-family: var(--font-display); font-size: 1.15rem; font-weight: 800;
+  letter-spacing: -.03em; color: var(--text); margin-bottom: 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+.rules-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-xl); padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+}
+.rules-p { font-size: .9rem; line-height: 1.7; color: var(--text2); }
+.rules-note {
+  font-size: .78rem; color: var(--text2); margin-top: 12px;
+  padding: 10px 13px; background: var(--surface2);
+  border-left: 3px solid var(--accent); border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  line-height: 1.6;
+}
+
+/* Highlights */
+.hl-gold { color: var(--accent); }
+.hl-red  { color: var(--red); }
+.hl-blue { color: var(--blue); }
+.hl-purple { color: var(--purple); }
+.hl-green { color: var(--green); }
+
+/* Rank strip */
+.rank-strip {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin-bottom: 12px;
+}
+.rank-chip {
+  background: var(--surface2); border: 1.5px solid var(--border);
+  border-radius: var(--r-sm); padding: 6px 10px;
+  font-family: var(--font-display); font-size: .9rem; font-weight: 800;
+  color: var(--text2); letter-spacing: -.02em;
+}
+.rank-chip.low { color: var(--green); border-color: var(--green); background: var(--greenbg); }
+.rank-chip.high { color: var(--accent); border-color: var(--accent); background: var(--accentbg); }
+.rank-arrow { color: var(--text3); font-size: .85rem; }
+
+/* Steps */
+.rules-steps { display: flex; flex-direction: column; gap: 0; }
+.rules-step {
+  display: flex; gap: 14px; padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+.rules-step:last-child { border-bottom: none; }
+.step-num {
+  width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+  background: var(--accentbg); border: 1.5px solid var(--accent);
+  color: var(--accent); font-family: var(--font-display);
+  font-size: .9rem; font-weight: 800; display: flex; align-items: center; justify-content: center;
+}
+.step-body { flex: 1; min-width: 0; }
+.step-title { font-weight: 700; font-size: .9rem; margin-bottom: 3px; color: var(--text); }
+.step-desc { font-size: .82rem; color: var(--text2); line-height: 1.6; }
+
+/* Combo chips */
+.combo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+.combo-chip {
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: var(--r-md); padding: 10px 14px;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.combo-chip.accent { background: var(--accentbg); border-color: var(--accent); }
+.combo-chip.blue   { background: var(--bluebg);   border-color: var(--blue);   }
+.combo-chip.purple { background: var(--purplebg); border-color: var(--purple); }
+.combo-label { font-weight: 700; font-size: .85rem; }
+.combo-ex { font-size: .72rem; color: var(--text3); }
+.combo-chip.accent .combo-label { color: var(--accent); }
+.combo-chip.blue   .combo-label { color: var(--blue);   }
+.combo-chip.purple .combo-label { color: var(--purple); }
+
+/* Highlight cards */
+.rules-highlight {
+  display: flex; gap: 14px; align-items: flex-start;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-xl); padding: 16px 18px; margin-bottom: 10px;
+  box-shadow: var(--shadow-sm);
+  border-left: 3px solid var(--border);
+}
+.rules-highlight.gold   { border-left-color: var(--accent);  background: var(--accentbg); }
+.rules-highlight.blue   { border-left-color: var(--blue);    background: var(--bluebg); }
+.rules-highlight.green  { border-left-color: var(--green);   background: var(--greenbg); }
+.rules-highlight.purple { border-left-color: var(--purple);  background: var(--purplebg); }
+.rules-highlight.accent { border-left-color: var(--red);     background: var(--redbg); }
+.rh-icon { font-size: 1.3rem; flex-shrink: 0; line-height: 1.4; }
+.rh-title { font-weight: 700; font-size: .9rem; margin-bottom: 4px; color: var(--text); }
+.rh-desc  { font-size: .82rem; line-height: 1.65; color: var(--text2); }
+
+/* Points table */
+.pts-table { width: 100%; }
+.pts-tr { display: flex; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--border); gap: 8px; }
+.pts-tr:last-child { border-bottom: none; }
+.pts-tr.head { font-size: .65rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text3); padding-bottom: 8px; }
+.pts-td { flex: 1; font-size: .85rem; }
+.pts-right { text-align: right; flex: 0 0 auto; }
+.pts-val { font-family: var(--font-display); font-size: 1.1rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.pts-val.gold   { color: var(--accent); }
+.pts-val.blue   { color: var(--blue);   }
+.pts-val.green  { color: var(--green);  }
+.pts-val.muted  { color: var(--text2);  }
+.pts-val.red    { color: var(--red);    }
+.pos-badge { font-size: .82rem; font-weight: 600; }
+
+/* FAQ */
+.faq-list { display: flex; flex-direction: column; gap: 8px; }
+.faq-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-lg); overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--dur) var(--ease);
+}
+.faq-item[open] { border-color: var(--accentbdr); }
+.faq-item[open] .faq-q { color: var(--accent); }
+.faq-q {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 16px; cursor: pointer; font-weight: 600; font-size: .88rem;
+  color: var(--text); list-style: none; user-select: none;
+  transition: color var(--dur) var(--ease), background var(--dur) var(--ease);
+  gap: 10px;
+}
+.faq-q:hover { background: var(--surface2); }
+.faq-q::-webkit-details-marker { display: none; }
+.faq-q::after {
+  content: '+'; flex-shrink: 0; font-size: 1.1rem; font-weight: 400;
+  color: var(--text3); transition: transform var(--dur) var(--ease), color var(--dur) var(--ease);
+  line-height: 1;
+}
+.faq-item[open] .faq-q::after { content: '−'; color: var(--accent); }
+.faq-a {
+  padding: 0 16px 14px; font-size: .85rem; line-height: 1.7;
+  color: var(--text2); border-top: 1px solid var(--border);
+  animation: slide-in .18s var(--ease);
+}
+
+
+/* ── RULE TOGGLES ────────────────────────────────────────── */
+.rule-toggle-row {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 14px;
+  padding: 14px 0; border-bottom: 1px solid var(--border);
+}
+.rule-toggle-row:last-child { border-bottom: none; }
+.rtl-info { flex: 1; min-width: 0; }
+.rtl-title { font-weight: 600; font-size: .9rem; color: var(--text); margin-bottom: 2px; }
+.rtl-desc  { font-size: .75rem; color: var(--text2); line-height: 1.5; }
+.rtl-badge {
+  display: inline-block; font-size: .6rem; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; padding: 2px 7px; border-radius: var(--r-pill);
+  background: var(--purplebg); color: var(--purple);
+  border: 1px solid var(--purplebdr);
+  margin-bottom: 4px;
+}
+/* iOS-style toggle switch */
+.sw {
+  position: relative; width: 46px; height: 26px;
+  flex-shrink: 0; margin-top: 2px;
+}
+.sw input { opacity: 0; width: 0; height: 0; position: absolute; }
+.sw-track {
+  position: absolute; inset: 0; border-radius: 13px;
+  background: var(--border2); cursor: pointer;
+  transition: background .2s var(--ease);
+}
+.sw input:checked + .sw-track { background: var(--accent); }
+.sw-track::after {
+  content: ''; position: absolute;
+  width: 20px; height: 20px; left: 3px; top: 3px;
+  border-radius: 50%; background: #fff;
+  transition: transform .2s var(--ease);
+  box-shadow: 0 1px 4px rgba(0,0,0,.25);
+}
+.sw input:checked + .sw-track::after { transform: translateX(20px); }
+.sw input:focus-visible + .sw-track { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ── PLAYER SLOT (setup) ─────────────────────────────────── */
+.player-slot {
+  background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: var(--r-lg); padding: 12px 14px; margin-bottom: 8px;
+  display: flex; align-items: center; gap: 10px;
+  transition: border-color var(--dur);
+}
+.player-slot.filled { border-color: var(--green); }
+.slot-num {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--surface2); border: 1.5px solid var(--border2);
+  color: var(--text3); font-family: var(--font-display); font-size: .82rem;
+  font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.player-slot.filled .slot-num { background: var(--greenbg); border-color: var(--green); color: var(--green); }
+.slot-input-wrap { flex: 1; position: relative; }
+.slot-input {
+  width: 100%; background: transparent; border: none; outline: none;
+  font-family: var(--font-sans); font-size: .92rem; font-weight: 500;
+  color: var(--text); padding: 0;
+}
+.slot-input::placeholder { color: var(--text3); }
+.slot-dropdown {
+  position: absolute; top: calc(100% + 6px); left: -14px; right: -14px;
+  background: var(--surface); border: 1.5px solid var(--border2);
+  border-radius: var(--r-lg); box-shadow: var(--shadow);
+  z-index: 80; overflow: hidden; display: none;
+}
+.slot-dropdown.open { display: block; }
+.slot-dd-item {
+  display: flex; align-items: center; gap: 9px;
+  padding: 10px 14px; cursor: pointer; font-size: .88rem;
+  transition: background var(--dur);
+}
+.slot-dd-item:hover { background: var(--surface2); }
+.slot-clear {
+  background: none; border: none; color: var(--text3); cursor: pointer;
+  padding: 4px; border-radius: 4px; display: flex; align-items: center;
+  transition: color var(--dur); flex-shrink: 0;
+}
+.slot-clear:hover { color: var(--red); }
+/* Calc result */
+.calc-result {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 0; font-size: .82rem; color: var(--text2);
+  border-bottom: 1px solid var(--border);
+}
+.calc-result:last-child { border-bottom: none; }
+.calc-result strong { margin-left: auto; font-variant-numeric: tabular-nums; }
+.calc-ok { color: var(--green); font-weight: 700; font-size: .8rem; display: flex; align-items: center; gap: 4px; }
+.calc-warn { color: var(--accent); font-weight: 700; font-size: .8rem; display: flex; align-items: center; gap: 4px; }
+
+/* ── RESPONSIVE & DESKTOP ────────────────────────────────── */
+
+/* Desktop: wider inner, larger padding */
+@media (min-width: 640px) {
+  .inner { padding: 28px 32px 120px; }
+  .hdr { padding: 0 24px; }
+  .hdr-logo { font-size: 1.05rem; }
+  .stats-row { gap: 12px; }
+  .winner-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+  .bnav { max-width: 640px; left: 50%; transform: translateX(-50%); border-radius: var(--r-xl) var(--r-xl) 0 0; border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
+  .seat-banner { max-width: 640px; left: 50%; transform: translateX(-50%); }
+  .hdr { max-width: 100%; }
+  .tab-btn { font-size: .85rem; padding: 12px 16px; }
+  .combo-grid { grid-template-columns: repeat(4, 1fr); }
+  .pts-grid { grid-template-columns: 1fr 1fr; }
+  .pts-grid .pts-cell:last-child { grid-column: 1/-1; }
+}
+
+/* Large desktop */
+@media (min-width: 900px) {
+  body { font-size: 16px; }
+  .inner { max-width: 700px; }
+}
+
+/* Small mobile: tighten up */
+@media (max-width: 380px) {
+  .inner { padding: 16px 14px 120px; }
+  .pg-title { font-size: 1.4rem; }
+  .stat-v { font-size: 1.55rem; }
+  .winner-grid { grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); }
+  .crd { padding: 6px 8px; font-size: .82rem; }
+  .bn { font-size: .58rem; gap: 3px; }
+  .rank-strip { gap: 2px; }
+  .rank-chip { padding: 5px 7px; font-size: .78rem; }
+}
+
+/* Print (PDF export) */
+@media print {
+  .hdr, .bnav, .seat-banner { display: none !important; }
+  .inner { padding: 0 !important; max-width: 100% !important; }
+  .content { overflow: visible !important; }
+  html, body { overflow: visible !important; height: auto !important; }
+}
+
+/* ── LIGHT MODE SPECIFIC OVERRIDES ───────────────────────── */
+[data-theme="light"] .card { box-shadow: 0 1px 4px rgba(0,0,0,.06), 0 4px 16px rgba(0,0,0,.04); }
+[data-theme="light"] .list-item { box-shadow: 0 1px 4px rgba(0,0,0,.05); }
+[data-theme="light"] .list-item:hover { box-shadow: 0 4px 16px rgba(0,0,0,.10); }
+[data-theme="light"] .hdr { box-shadow: 0 1px 0 var(--border), 0 2px 8px rgba(0,0,0,.04); }
+[data-theme="light"] .bnav { box-shadow: 0 -1px 0 var(--border), 0 -4px 16px rgba(0,0,0,.06); }
+[data-theme="light"] .hist-game { box-shadow: 0 1px 4px rgba(0,0,0,.05); }
+[data-theme="light"] input[type=text],
+[data-theme="light"] input[type=number] { background: #ffffff; }
+[data-theme="light"] .tab-btn.on { box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+[data-theme="light"] .winner-btn { background: #ffffff; }
+[data-theme="light"] .winner-btn:hover { background: var(--surface2); }
+[data-theme="light"] .finish-row { background: var(--surface2); }
+[data-theme="light"] .round-row { background: #ffffff; }
+[data-theme="light"] .player-slot { background: #ffffff; }
+[data-theme="light"] .stepper { background: #ffffff; border-color: var(--border2); }
+[data-theme="light"] .stat-box { background: #ffffff; }
+
+/* ── FOCUS & ACCESSIBILITY ───────────────────────────────── */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible) { outline: none; }
+
+/* ── SCROLLBAR THEMING ───────────────────────────────────── */
+.content::-webkit-scrollbar { width: 4px; }
+.content::-webkit-scrollbar-track { background: transparent; }
+.content::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+.content::-webkit-scrollbar-thumb:hover { background: var(--text3); }
+
+</style>
+</head>
+<body>
+
+<!-- skip link -->
+<a href="#main-content" style="position:absolute;left:-9999px;top:4px;z-index:200;background:var(--accent);color:#0a0a0c;padding:8px 16px;border-radius:8px;font-weight:700;text-decoration:none" onfocus="this.style.left='4px'" onblur="this.style.left='-9999px'">Pular para conteúdo</a>
+
+<!-- HEADER -->
+<header class="hdr" role="banner">
+  <button class="hdr-back" id="hdrBack" onclick="goBack()" style="display:none" aria-label="Voltar">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+  </button>
+  <div class="hdr-logo">
+    <span class="hdr-logo-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 C8 6 2 8 2 13 C2 16 4.5 18 7 17.5 C6 19.5 5 21 4 22 L20 22 C19 21 18 19.5 17 17.5 C19.5 18 22 16 22 13 C22 8 16 6 12 2Z"/></svg></span>
+    <span id="hdrTitle">President</span>
+  </div>
+  <button class="hdr-theme" onclick="toggleTheme()" aria-label="Alternar tema claro/escuro" id="themeBtn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  </button>
+</header>
+
+<!-- MAIN -->
+<div class="content" id="main-content" role="main" tabindex="-1">
+<div class="inner">
+
+<!-- ── HOME ──────────────────────────────────────────────── -->
+<div class="scr on" id="s-home" aria-label="Mesas">
+  <div id="home-body"></div>
+</div>
+
+<!-- ── SETUP ─────────────────────────────────────────────── -->
+<div class="scr" id="s-setup" aria-label="Nova Mesa">
+  <div id="setup-s1">
+    <div class="pg-eyebrow">Nova Mesa</div>
+    <h1 class="pg-title">Como chamar?</h1>
+    <div class="field">
+      <label class="field-label" for="s1-name">Nome da Mesa</label>
+      <input type="text" id="s1-name" name="mesa-name" autocomplete="off" placeholder="Ex: Mesa da Sexta…" maxlength="30"/>
+    </div>
+    <div class="field">
+      <label class="field-label">Número de Jogadores</label>
+      <div style="display:flex;align-items:center;gap:12px;margin-top:4px">
+        <div class="stepper">
+          <button class="step-btn" onclick="adjPlayers(-1)" aria-label="Diminuir jogadores">−</button>
+          <div class="step-val" id="playerCountVal" aria-live="polite">4</div>
+          <button class="step-btn" onclick="adjPlayers(1)" aria-label="Aumentar jogadores">+</button>
+        </div>
+        <span style="font-size:.82rem;color:var(--text2)">jogadores</span>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">Baralhos</label>
+      <div style="display:flex;align-items:center;gap:12px;margin-top:4px">
+        <div class="stepper">
+          <button class="step-btn" onclick="adjDecks(-1)" aria-label="Diminuir baralhos">−</button>
+          <div class="step-val" id="deckVal" aria-live="polite">1</div>
+          <button class="step-btn" onclick="adjDecks(1)" aria-label="Aumentar baralhos">+</button>
+        </div>
+        <span style="font-size:.82rem;color:var(--text2)">baralho(s) de 52 cartas</span>
+      </div>
+    </div>
+    <!-- Live card calculator -->
+    <div id="s1-calc" style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-lg);padding:14px 16px;margin-bottom:18px;font-size:.85rem">
+      <div class="sec-label" style="margin-bottom:8px">Calculadora de Cartas</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 16px" id="s1-calc-grid"></div>
+    </div>
+    <button class="btn-primary" onclick="setupNext(2)">Continuar <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
+  </div>
+  <div id="setup-s2" style="display:none">
+    <div class="pg-eyebrow">Jogadores</div>
+    <h1 class="pg-title" id="s2-title">Quem vai jogar?</h1>
+    <p class="pg-sub" id="s2-sub">Preencha os slots dos jogadores</p>
+    <!-- Dynamic player slots -->
+    <div id="s2-slots"></div>
+    <button class="btn-primary btn-green" id="s2-next" onclick="setupNext(3)" style="display:none;margin-top:8px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 3h-8l-2 4h12l-2-4z"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg> Jogar Agora</button>
+    <!-- Hidden color picker for new players -->
+    <div style="display:none"><div class="color-row" id="s2-colors"></div></div>
+  </div>
+</div>
+
+<!-- ── TABLE ─────────────────────────────────────────────── -->
+<div class="scr" id="s-table" aria-label="Mesa">
+  <div class="tab-row" role="tablist">
+    <button class="tab-btn on" id="tb-jogos" onclick="tableTab('jogos')" role="tab" aria-selected="true">Jogos</button>
+    <button class="tab-btn" id="tb-placar" onclick="tableTab('placar')" role="tab" aria-selected="false">Placar</button>
+    <button class="tab-btn" id="tb-cfg" onclick="tableTab('cfg')" role="tab" aria-selected="false">Config</button>
+  </div>
+  <div id="tab-jogos" role="tabpanel">
+    <div id="table-active-banner"></div>
+    <button class="btn-primary btn-purple" id="new-game-btn" onclick="newGame()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 3h-8l-2 4h12l-2-4z"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg> Iniciar Novo Jogo</button>
+    <div style="margin-top:22px"><div class="sec-label">Histórico</div><div id="table-history"></div></div>
+  </div>
+  <div id="tab-placar" style="display:none" role="tabpanel">
+    <div class="stats-row" id="lb-stats"></div>
+    <div class="card card-sm" style="margin-bottom:16px">
+      <div class="sec-label">Pontuação por posição</div>
+      <!-- Row 1: Presidente full width -->
+      <div class="pts-cell" style="background:var(--accentbg);border-color:var(--accentbdr);padding:16px 18px;margin-bottom:8px;border-radius:var(--r-lg)">
+        <span style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:.95rem">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--accent)" aria-hidden="true"><path d="M2 20h20v2H2v-2zm2-3l3-9 5 5 5-5 3 9H4z"/></svg>
+          👑 1º Presidente
+        </span>
+        <span class="pts-val" style="color:var(--accent);font-size:1.4rem">+6</span>
+      </div>
+      <!-- Row 2: Vice · Meio · Penúltimo — 3 columns -->
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px">
+        <div class="pts-cell" style="flex-direction:column;align-items:flex-start;gap:6px;padding:12px 14px">
+          <span style="display:flex;align-items:center;gap:5px;font-size:.8rem">🥈 2º Vice</span>
+          <span class="pts-val" style="color:var(--blue)">+4</span>
+        </div>
+        <div class="pts-cell" style="flex-direction:column;align-items:flex-start;gap:6px;padding:12px 14px">
+          <span style="display:flex;align-items:center;gap:5px;font-size:.8rem">🟡 Meio</span>
+          <span class="pts-val" style="color:var(--green)">+2</span>
+        </div>
+        <div class="pts-cell" style="flex-direction:column;align-items:flex-start;gap:6px;padding:12px 14px">
+          <span style="display:flex;align-items:center;gap:5px;font-size:.8rem">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            Penúlt.
+          </span>
+          <span class="pts-val" style="color:var(--text2)">+1</span>
+        </div>
+      </div>
+      <!-- Row 3: Scum full width -->
+      <div class="pts-cell" style="background:var(--redbg);border-color:var(--redbdr);padding:14px 18px;border-radius:var(--r-lg)">
+        <span style="display:flex;align-items:center;gap:8px;font-weight:600;font-size:.88rem">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a8 8 0 0 0-8 8c0 3.5 2 6 5 7v3h6v-3c3-1 5-3.5 5-7a8 8 0 0 0-8-8z"/><line x1="9" y1="15" x2="9.01" y2="15"/><line x1="15" y1="15" x2="15.01" y2="15"/></svg>
+          💀 Último — Scum
+        </span>
+        <span class="pts-val" style="color:var(--red)">−1 <span style="font-size:.7rem;font-weight:400">(mín. 0)</span></span>
+      </div>
+    </div>
+    <div id="lb-list"></div>
+    <div style="display:flex;gap:8px;margin-top:18px;flex-wrap:wrap">
+      <button class="ibtn green" onclick="exportCSV()" style="flex:1;justify-content:center;min-width:120px">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Exportar CSV
+      </button>
+      <button class="ibtn blue" onclick="exportPDF()" style="flex:1;justify-content:center;min-width:120px">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        Exportar PDF
+      </button>
+    </div>
+  </div>
+  <div id="tab-cfg" style="display:none" role="tabpanel">
+    <div class="card card-sm">
+      <div class="sec-label">Nome da Mesa</div>
+      <input type="text" id="cfg-name" name="cfg-mesa-name" autocomplete="off" style="margin-bottom:12px"/>
+      <div class="sec-label">Baralhos</div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+        <div class="stepper">
+          <button class="step-btn" onclick="adjCfgDecks(-1)" aria-label="Diminuir">−</button>
+          <div class="step-val" id="cfgDeckVal" aria-live="polite">1</div>
+          <button class="step-btn" onclick="adjCfgDecks(1)" aria-label="Aumentar">+</button>
+        </div>
+      </div>
+      <button class="ibtn accent" onclick="saveCfg()">Salvar Alterações</button>
+    </div>
+    <div class="card card-sm">
+      <div class="sec-label">Variações de Regra</div>
+      <div class="rule-toggle-row">
+        <div class="rtl-info">
+          <div class="rtl-badge">Variação</div>
+          <div class="rtl-title">Wise — Ás como carta mais alta</div>
+          <div class="rtl-desc">Hierarquia: 2, 3, 4... K, <strong>A</strong>. O 2 passa a ser a mais fraca. O Ás é o mais forte.</div>
+        </div>
+        <label class="sw" aria-label="Ativar variação Wise">
+          <input type="checkbox" id="cfg-wise" onchange="saveCfgVariations()"/>
+          <div class="sw-track"></div>
+        </label>
+      </div>
+      <div class="rule-toggle-row">
+        <div class="rtl-info">
+          <div class="rtl-badge">Variação</div>
+          <div class="rtl-title">Quantidade variável</div>
+          <div class="rtl-desc">Um jogador pode aumentar a quantidade de cartas da jogada (ex: simples → par). Todos passam a jogar nessa quantidade até a rodada acabar.</div>
+        </div>
+        <label class="sw" aria-label="Ativar quantidade variável">
+          <input type="checkbox" id="cfg-varqty" onchange="saveCfgVariations()"/>
+          <div class="sw-track"></div>
+        </label>
+      </div>
+    </div>
+
+    <div class="card card-sm">
+      <div class="sec-label">Jogadores na Mesa</div>
+      <div id="cfg-players"></div>
+      <div class="divider"></div>
+      <div class="sec-label">Adicionar à Mesa</div>
+      <div id="cfg-add"></div>
+    </div>
+    <div class="card card-sm">
+      <div class="sec-label">Calculadora de Cartas</div>
+      <div id="cfg-calc"></div>
+    </div>
+    <button class="ibtn danger" onclick="deleteTable()" style="width:100%;justify-content:center;margin-top:4px">Excluir Esta Mesa</button>
+  </div>
+</div>
+
+<!-- ── GAME ───────────────────────────────────────────────── -->
+<div class="scr" id="s-game" aria-label="Jogo em andamento">
+  <div class="seat-banner" id="seat-banner" aria-live="polite">
+    <div class="seat-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11V7a5 5 0 0 1 10 0v4"/><path d="M3 11h10"/><path d="M5 11v6a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-6"/><path d="M3 17h2"/><path d="M13 17h2"/></svg> Ordem para a próxima rodada</div>
+    <div class="seat-chips" id="seat-list"></div>
+  </div>
+  <div id="finish-strip-wrap" style="display:none">
+    <div class="sec-label">Ordem de Saída</div>
+    <div id="finish-strip"></div>
+  </div>
+  <!-- Rounds log ABOVE the form so latest round stays at top -->
+  <div id="rounds-wrap" style="display:none;margin-bottom:4px">
+    <div class="sec-label" id="rounds-count-lbl">Rodadas</div>
+    <div id="rounds-list" aria-live="polite"></div>
+  </div>
+  <div class="card" id="round-logger">
+    <div class="sec-label">Registrar Rodada</div>
+    <p style="font-size:.8rem;color:var(--text2);margin-bottom:10px">Quem venceu esta rodada?</p>
+    <div class="winner-grid" id="winner-grid" role="group" aria-label="Selecionar vencedor"></div>
+    <p style="font-size:.72rem;color:var(--text2);margin-bottom:8px">Carta vencedora <span style="color:var(--text3)">(opcional)</span></p>
+    <div class="sec-label" style="font-size:.6rem">Carta</div>
+    <div class="card-picker" id="rank-picker" role="group" aria-label="Selecionar carta"></div>
+    <div id="mult-row" style="display:none">
+      <div class="sec-label" style="font-size:.6rem;margin-top:8px">Tipo <span style="color:var(--text3);font-size:.68rem;text-transform:none;letter-spacing:0;font-family:var(--font-sans)">(padrão: Simples)</span></div>
+      <div class="card-picker" id="mult-picker" role="group" aria-label="Selecionar tipo"></div>
+    </div>
+    <p style="font-size:.78rem;font-weight:700;color:var(--accent);margin-bottom:14px;min-height:20px" id="selected-card-label" aria-live="polite">—</p>
+    <button class="left-toggle" id="left-toggle-row" onclick="togglePlayerLeft()" role="switch" aria-checked="false">
+      <div class="lt-check" id="left-toggle-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div>
+        <div style="font-weight:600;font-size:.88rem" id="left-toggle-label">Jogador saiu nesta rodada?</div>
+        <div style="font-size:.7rem;color:var(--text2);margin-top:1px">Jogou a última carta e terminou</div>
+      </div>
+    </button>
+    <button class="btn-primary" onclick="logRound()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Registrar Rodada</button>
+  </div>
+  <div class="divider"></div>
+  <button class="btn-primary btn-green" id="finish-game-btn" onclick="finishGame()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Finalizar Jogo</button>
+  <button class="btn-ghost" onclick="confirmAbandon()" style="margin-top:10px">Cancelar Jogo</button>
+</div>
+
+<!-- ── PLAYERS ────────────────────────────────────────────── -->
+<div class="scr" id="s-players" aria-label="Jogadores">
+  <div class="pg-eyebrow">Cadastro</div>
+  <h1 class="pg-title">Jogadores</h1>
+  <div class="card">
+    <div class="sec-label">Novo Jogador</div>
+    <div style="display:flex;gap:8px;margin-bottom:12px">
+      <input type="text" id="pl-newname" name="new-player" autocomplete="off" placeholder="Nome…" maxlength="20" onkeydown="if(event.key==='Enter')plAddPlayer()" style="flex:1"/>
+      <button class="ibtn accent" onclick="plAddPlayer()" aria-label="Adicionar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add</button>
+    </div>
+    <div class="color-row" id="pl-colors" role="group" aria-label="Escolher cor"></div>
+  </div>
+  <div class="sec-label">Todos os Jogadores</div>
+  <div id="pl-list" aria-live="polite"></div>
+</div>
+
+
+<!-- ── RULES ─────────────────────────────────────────────── -->
+<div class="scr" id="s-rules" aria-label="Regras">
+
+  <!-- RULE SELECTOR HOME -->
+  <div id="rules-home">
+    <div class="pg-eyebrow">Como Jogar</div>
+    <h1 class="pg-title">Regras</h1>
+    <p class="pg-sub">Escolha um guia para ler</p>
+    <div style="display:flex;flex-direction:column;gap:10px">
+
+      <button class="list-item" onclick="showRule('original')" style="width:100%;text-align:left" aria-label="Regra Original">
+        <div style="width:44px;height:44px;border-radius:var(--r-lg);background:var(--accentbg);border:1.5px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0">♠</div>
+        <div class="item-body">
+          <div class="item-title">Regra Original</div>
+          <div class="item-sub">Hierarquia padrão · 2 é a carta mais forte · Combos base</div>
+        </div>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="chevron" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+
+      <button class="list-item" onclick="showRule('wise')" style="width:100%;text-align:left" aria-label="Variação Wise">
+        <div style="width:44px;height:44px;border-radius:var(--r-lg);background:var(--purplebg);border:1.5px solid var(--purple);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0">♠</div>
+        <div class="item-body">
+          <div class="item-title">Variação: Wise</div>
+          <div class="item-sub">Ás é a carta mais forte · 2 passa a ser a mais fraca</div>
+        </div>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="chevron" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+
+      <button class="list-item" onclick="showRule('varqty')" style="width:100%;text-align:left" aria-label="Variação Quantidade">
+        <div style="width:44px;height:44px;border-radius:var(--r-lg);background:var(--bluebg);border:1.5px solid var(--blue);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0">⬆</div>
+        <div class="item-body">
+          <div class="item-title">Variação: Quantidade Variável</div>
+          <div class="item-sub">Aumentar cartas durante a rodada · Todos seguem a nova quantidade</div>
+        </div>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="chevron" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+
+      <button class="list-item" onclick="showRule('faq')" style="width:100%;text-align:left" aria-label="Perguntas Frequentes">
+        <div style="width:44px;height:44px;border-radius:var(--r-lg);background:var(--greenbg);border:1.5px solid var(--green);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0">❓</div>
+        <div class="item-body">
+          <div class="item-title">Perguntas Frequentes</div>
+          <div class="item-sub">Dúvidas comuns · Respostas rápidas</div>
+        </div>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="chevron" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+
+    </div>
+  </div>
+
+  <!-- RULE DETAIL PAGE (shared container) -->
+  <div id="rules-detail" style="display:none">
+    <button class="ibtn" onclick="backToRulesHome()" style="margin-bottom:16px;display:flex;align-items:center;gap:6px">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg> Todas as regras
+    </button>
+    <div id="rules-detail-body"></div>
+    <!-- Next rule navigation -->
+    <div style="display:flex;gap:8px;margin-top:28px;padding-top:18px;border-top:1px solid var(--border)">
+      <button class="btn-ghost" id="rules-prev-btn" onclick="prevRule()" style="flex:1;font-size:.82rem"></button>
+      <button class="btn-primary" id="rules-next-btn" onclick="nextRule()" style="flex:1;font-size:.82rem"></button>
+    </div>
+  </div>
+
+</div>
+
+
+</div><!-- /inner -->
+</div><!-- /content -->
+
+<div class="toast" id="toast" aria-live="assertive" aria-atomic="true"></div>
+
+<!-- BOTTOM NAV -->
+<nav class="bnav" aria-label="Navegação principal">
+  <button class="bn on" id="bn-home" onclick="navTab('home')" aria-label="Início">
+    <span class="bn-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+    <span>Início</span>
+  </button>
+  <button class="bn" id="bn-jogos" onclick="navTab('jogos')" style="display:none" aria-label="Jogos">
+    <span class="bn-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 3h-8l-2 4h12l-2-4z"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg></span>
+    <span>Jogos</span>
+  </button>
+  <button class="bn" id="bn-placar" onclick="navTab('placar')" style="display:none" aria-label="Placar">
+    <span class="bn-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-1a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v1a2 2 0 0 1-2 2h-2"/><rect x="6" y="18" width="12" height="4"/></svg></span>
+    <span>Placar</span>
+  </button>
+  <button class="bn" id="bn-cfg" onclick="navTab('cfg')" style="display:none" aria-label="Configurações">
+    <span class="bn-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+    <span>Config</span>
+  </button>
+  <button class="bn" id="bn-players" onclick="navTab('players')" aria-label="Jogadores">
+    <span class="bn-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+    <span>Jogadores</span>
+  </button>
+  <button class="bn" id="bn-rules" onclick="navTab('rules')" aria-label="Regras">
+    <span class="bn-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+    <span>Regras</span>
+  </button>
+  <button class="bn" id="bn-mesas" onclick="navTab('mesas')" aria-label="Mesas">
+    <span class="bn-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span>
+    <span>Mesas</span>
+  </button>
+</nav>
+
+<script>
+// ═══ THEME ═══
+let isDark=localStorage.getItem('pz-theme')!=='light';
+function applyTheme(){
+  document.documentElement.setAttribute('data-theme',isDark?'dark':'light');
+  document.getElementById('meta-theme').content=isDark?'#0c0c0f':'#f4f4f8';
+  document.getElementById('themeBtn').innerHTML=isDark?'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>':'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+}
+function toggleTheme(){isDark=!isDark;localStorage.setItem('pz-theme',isDark?'dark':'light');applyTheme();}
+applyTheme();
+
+// ═══ DATA ═══
+const COLORS=['#e05555','#d4a843','#3ecf7a','#4d8fe0','#9b6de0','#e07b40','#40d4c0','#d44080','#b8b040','#50a0d0'];
+let newPlayerColor=COLORS[0],plNewColor=COLORS[0];
+let activeWise=false; // mesa.wise flag cached for game screen
+let activeVarQty=false; // mesa.varQty flag cached
+let setupDecks=1,cfgDecks=1,setupSelectedIds=[];
+let activeMesa=null,activeGame=null,selectedWinner=null;
+let playerLeftThisRound=false,selectedMult=null,selectedRank=null;
+const MULTIPLIERS=['Par','Trio','Quadra','Cinco'];
+const RANKS=['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
+
+let players=ld('pz-players',[]),mesas=ld('pz-mesas',[]),games=ld('pz-games',[]);
+
+function ld(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch{return d;}}
+function sv(){
+  localStorage.setItem('pz-players',JSON.stringify(players));
+  localStorage.setItem('pz-mesas',JSON.stringify(mesas));
+  localStorage.setItem('pz-games',JSON.stringify(games));
+  localStorage.setItem('pz-active',JSON.stringify(activeGame));
+}
+
+// ═══ POINTS ═══
+function pts(pos,total){if(pos===0)return 6;if(pos===1)return 4;if(pos===total-1)return -1;if(pos===total-2)return 1;return 2;}
+function ptsStr(pos,total){const p=pts(pos,total);return p>=0?`+${p}`:String(p);}
+const POS_ICONS={
+  crown:`<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 20h20v2H2v-2zm2-3l3-9 5 5 5-5 3 9H4z"/></svg>`,
+  medal:`<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="15" r="6"/><path d="M8.56 2.9A7 7 0 0 1 19 9v2h-2a5 5 0 0 0-5-5 5 5 0 0 0-5 5H5V9a7 7 0 0 1 3.56-6.1z"/></svg>`,
+  warn:`<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
+  skull:`<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a8 8 0 0 0-8 8c0 3.5 2 6 5 7v3h6v-3c3-1 5-3.5 5-7a8 8 0 0 0-8-8z"/><line x1="9" y1="15" x2="9.01" y2="15"/><line x1="15" y1="15" x2="15.01" y2="15"/></svg>`
+};
+function posName(pos,total){
+  if(pos===0)return{n:'Presidente',icon:'👑',svg:POS_ICONS.crown,cls:'gold'};
+  if(pos===1)return{n:'Vice',icon:'🥈',svg:POS_ICONS.medal,cls:'blue'};
+  if(pos===total-1)return{n:'Scum',icon:'💀',svg:POS_ICONS.skull,cls:'red'};
+  if(pos===total-2)return{n:'Penúltimo',icon:`${pos+1}º`,svg:POS_ICONS.warn,cls:'muted'};
+  return{n:`${pos+1}º lugar`,icon:`${pos+1}º`,svg:'',cls:'muted'};
+}
+
+// ═══ TOAST ═══
+function toast(msg,col){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.style.background=col==='red'?'var(--red)':col==='purple'?'var(--purple)':'var(--text)';
+  t.style.color=col?'#fff':'var(--bg)';
+  t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2400);
+}
+
+// ═══ HEADER ═══
+let screenStack=[];
+function setHdr(title,back){
+  document.getElementById('hdrTitle').textContent=title;
+  document.getElementById('hdrBack').style.display=back?'flex':'none';
+}
+function goBack(){if(screenStack.length){const p=screenStack.pop();p();}}
+
+// ═══ SCREENS ═══
+function show(id){
+  document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));
+  document.getElementById('s-'+id).classList.add('on');
+  document.querySelector('.content').scrollTop=0;
+}
+
+// ═══ BOTTOM NAV ═══
+function setBottomNav(mode){
+  const all=['home','jogos','placar','cfg','players','rules','mesas'];
+  all.forEach(t=>{ const b=document.getElementById('bn-'+t); if(b){b.classList.remove('on');b.setAttribute('aria-current','');b.style.display='none';} });
+
+  const show=(...ids)=>ids.forEach(id=>{const b=document.getElementById('bn-'+id);if(b)b.style.display='flex';});
+  const active=(id)=>{const b=document.getElementById('bn-'+id);if(b){b.classList.add('on');b.setAttribute('aria-current','page');}};
+
+  if(mode==='home'){
+    // Início · Mesas · Regras
+    show('home','mesas','rules');
+    active('home');
+  } else if(mode==='mesa'){
+    // Início · Jogos · Placar · Jogadores · Regras · Config
+    show('home','jogos','placar','players','rules','cfg');
+  } else if(mode==='players'){
+    show('home','mesas','rules','players');
+    active('players');
+  } else if(mode==='rules'){
+    show('home','mesas','rules');
+    active('rules');
+  } else if(mode==='mesas'){
+    show('home','mesas','rules');
+    active('mesas');
+  } else {
+    // game/setup/etc
+    show('home','mesas','rules');
+  }
+}
+function updateBnavActive(tab){
+  ['home','jogos','placar','cfg','players','rules','mesas'].forEach(t=>{
+    const b=document.getElementById('bn-'+t);
+    if(b){b.classList.toggle('on',t===tab);b.setAttribute('aria-current',t===tab?'page':'');}
+  });
+}
+function navTab(tab){
+  if(tab==='home'){renderHome();return;}
+  if(tab==='players'){
+    // preserve mesa context so back button works
+    if(activeMesa) screenStack.push(()=>renderTableScreen());
+    renderPlayersScreen();return;
+  }
+  if(tab==='rules'){renderRulesScreen();return;}
+  if(tab==='mesas'){goMesas();return;}
+  if(!activeMesa)return;
+  if(tab==='jogos')tableTab('jogos');
+  if(tab==='placar')tableTab('placar');
+  if(tab==='cfg')tableTab('cfg');
+}
+
+function goMesas(){
+  setHdr('Mesas',false);
+  show('home');
+  setBottomNav('mesas');
+  updateBnavActive('mesas');
+  // Re-render home body which shows mesa list
+  const el=document.getElementById('home-body');
+  activeGame=ld('pz-active',null);
+  if(!mesas.length){
+    el.innerHTML=`<div class="empty-state">
+      <div class="empty-icon">\${spadeIcon(64)}</div>
+      <h2 class="empty-title">Nenhuma Mesa</h2>
+      <p class="empty-body">Crie sua primeira mesa na tela Início.</p>
+      <button class="btn-primary" onclick="renderHome()">← Ir para Início</button>
+    </div>`;
+    return;
+  }
+  const mesaCards=mesas.map(m=>{
+    const ps=m.playerIds.map(id=>players.find(p=>p.id===id)).filter(Boolean);
+    const mg=games.filter(g=>g.mesaId===m.id);
+    const isLive=activeGame&&activeGame.mesaId===m.id;
+    const chips=ps.slice(0,5).map(p=>`<div class="chip"><div class="chip-dot" style="background:\${p.color}"></div>\${p.name}</div>`).join('');
+    const more=ps.length>5?`<div class="chip">+\${ps.length-5}</div>`:'';
+    return `<button class="list-item\${isLive?' live':''}" onclick="openMesa(\${m.id})" style="width:100%;text-align:left" aria-label="Abrir mesa \${m.name}">
+      <div class="av av-lg" style="background:var(--surface3);color:var(--text2)">\${spadeIcon(22)}</div>
+      <div class="item-body">
+        <div class="item-title">\${m.name}</div>
+        <div class="item-sub">\${ps.length} jogadores · \${m.decks||1} baralho(s) · \${mg.length} jogos</div>
+        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:7px">\${chips}\${more}</div>
+      </div>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="chevron"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>`;
+  }).join('');
+  el.innerHTML=`<div class="sec-label">Todas as Mesas</div>\${mesaCards}
+    <button class="btn-ghost" onclick="startSetup()" style="margin-top:12px">+ Nova Mesa</button>`;
+}
+
+// ═══ HOME ═══
+function renderHome(){
+  activeGame=ld('pz-active',null);
+  setHdr('President',false);
+  show('home');setBottomNav('home');updateBnavActive('home');
+  const el=document.getElementById('home-body');
+  if(!mesas.length){
+    el.innerHTML=`<div class="empty-state">
+      <div class="empty-icon" style="color:var(--accent)">${spadeIcon(64)}</div>
+      <h2 class="empty-title">President Club</h2>
+      <p class="empty-body">Crie sua primeira mesa para começar a registrar jogos e acompanhar o placar.</p>
+      <button class="btn-primary" onclick="startSetup()" style="margin-bottom:10px">+ Criar Primeira Mesa</button>
+      <button class="btn-ghost" onclick="renderRulesScreen()">📖 Ler as Regras</button>
+    </div>`;return;
+  }
+  let banner='';
+  if(activeGame){
+    const m=mesas.find(m=>m.id===activeGame.mesaId);
+    banner=`<button class="list-item live" onclick="goToActiveGame()" style="width:100%;text-align:left;background:var(--purplebg);border-color:var(--purple)" aria-label="Retomar jogo em andamento">
+      <div class="pulse"></div>
+      <div class="item-body">
+        <div class="item-title" style="color:var(--purple)">Jogo em Andamento</div>
+        <div class="item-sub">${m?m.name:'Mesa'} · ${activeGame.rounds.length} rodadas · ${activeGame.finishOrder.length} saíram</div>
+      </div>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>`;
+  }
+  const cards=mesas.map(m=>{
+    const ps=m.playerIds.map(id=>players.find(p=>p.id===id)).filter(Boolean);
+    const mg=games.filter(g=>g.mesaId===m.id);
+    const isLive=activeGame&&activeGame.mesaId===m.id;
+    const chips=ps.slice(0,5).map(p=>`<div class="chip"><div class="chip-dot" style="background:${p.color}"></div>${p.name}</div>`).join('');
+    const more=ps.length>5?`<div class="chip">+${ps.length-5}</div>`:'';
+    return `<button class="list-item${isLive?' live':''}" onclick="openMesa(${m.id})" style="width:100%;text-align:left" aria-label="Abrir mesa ${m.name}">
+      <div class="av av-lg" style="background:var(--surface3);color:var(--text2)">${spadeIcon(22)}</div>
+      <div class="item-body">
+        <div class="item-title">${m.name}</div>
+        <div class="item-sub">${ps.length} jogadores · ${m.decks||1} baralho(s) · ${mg.length} jogos</div>
+        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:7px">${chips}${more}</div>
+      </div>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="chevron"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>`;
+  }).join('');
+  // Build global leaderboard across all mesas
+  const allPlayerPts={};
+  mesas.forEach(m=>{
+    const s=m.stats||{};
+    Object.entries(s).forEach(([pid,st])=>{
+      if(!allPlayerPts[pid])allPlayerPts[pid]={points:0,wins:0,games:0};
+      allPlayerPts[pid].points+=st.points||0;
+      allPlayerPts[pid].wins+=st.wins||0;
+      allPlayerPts[pid].games+=st.games||0;
+    });
+  });
+  const topPlayers=Object.entries(allPlayerPts)
+    .map(([pid,s])=>({...players.find(p=>p.id==pid),...s}))
+    .filter(p=>p.name)
+    .sort((a,b)=>b.points-a.points||b.wins-a.wins)
+    .slice(0,3);
+  const podium=topPlayers.length?(`<div class="sec-label" style="margin-top:24px">Leaderboard Geral</div>
+    <div class="card card-sm" style="margin-bottom:16px">
+      ${topPlayers.map((p,i)=>{
+        const medal=i===0?'👑':i===1?'🥈':'🥉';
+        const col=i===0?'var(--accent)':i===1?'#8080a8':'#c07840';
+        return `<div style="display:flex;align-items:center;gap:10px;padding:8px 0;${i<topPlayers.length-1?'border-bottom:1px solid var(--border)':''}">
+          <span style="font-size:1.1rem;width:24px;text-align:center">${medal}</span>
+          <div class="av av-sm" style="background:${p.color}">${p.name[0]}</div>
+          <div style="flex:1;min-width:0">
+            <div style="font-weight:700;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${p.name}</div>
+            <div style="font-size:.7rem;color:var(--text2)">${p.games} jogos · ${p.wins} 👑</div>
+          </div>
+          <div style="text-align:right;flex-shrink:0">
+            <div style="font-family:var(--font-display);font-size:1.2rem;font-weight:800;color:${col};font-variant-numeric:tabular-nums">${p.points}</div>
+            <div style="font-size:.58rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text3)">pts</div>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>`):'';
+
+  el.innerHTML=`${banner}<div class="sec-label" style="margin-top:${banner?'18px':'0'}">Suas Mesas</div>${cards}
+    <button class="btn-ghost" onclick="startSetup()" style="margin-top:12px">+ Nova Mesa</button>
+    ${podium}`;
+}
+
+function spadeIcon(sz){return `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 C8 6 2 8 2 13 C2 16 4.5 18 7 17.5 C6 19.5 5 21 4 22 L20 22 C19 21 18 19.5 17 17.5 C19.5 18 22 16 22 13 C22 8 16 6 12 2Z"/></svg>`;}
+
+// ═══ SETUP ═══
+function startSetup(){
+  setupDecks=1;setupSelectedIds=[];
+  document.getElementById('s1-name').value=todayStr();
+  document.getElementById('deckVal').textContent='1';
+  screenStack.push(()=>renderHome());
+  show('setup');document.getElementById('setup-s1').style.display='block';
+  document.getElementById('setup-s2').style.display='none';
+  setHdr('Nova Mesa',true);setBottomNav('setup');
+}
+function adjDecks(d){setupDecks=Math.max(1,Math.min(6,setupDecks+d));document.getElementById('deckVal').textContent=setupDecks;}
+function setupNext(step){
+  if(step===2){
+    if(!document.getElementById('s1-name').value.trim()){toast('Digite um nome…');return;}
+    document.getElementById('setup-s1').style.display='none';
+    document.getElementById('setup-s2').style.display='block';
+    setHdr('Adicionar Jogadores',true);buildSetupS2();
+  }
+  if(step===3){
+    if(setupSelectedIds.length<2){toast('Selecione ao menos 2 jogadores','red');return;}
+    const name=document.getElementById('s1-name').value.trim();
+    const mesa={id:Date.now(),name,decks:setupDecks,playerIds:[...setupSelectedIds],stats:{}};
+    mesas.push(mesa);sv();activeMesa=mesa.id;screenStack=[];
+    renderTableScreen();newGame();toast(`${name} criada! Jogo iniciado ✓`);
+  }
+}
+function buildSetupS2(){
+  buildColorPicker('s2-colors','newPlayerColor');
+  const ex=document.getElementById('s2-existing');
+  if(players.length){
+    ex.style.display='block';
+    document.getElementById('s2-picker').innerHTML=players.map(p=>`
+      <label class="pill ${setupSelectedIds.includes(p.id)?'on':''}">
+        <input type="checkbox" ${setupSelectedIds.includes(p.id)?'checked':''} onchange="toggleSetupPlayer(${p.id})" aria-label="${p.name}"/>
+        <div class="pill-check">${setupSelectedIds.includes(p.id)?'✓':''}</div>
+        <div style="width:9px;height:9px;border-radius:50%;background:${p.color}"></div>
+        ${p.name}
+      </label>`).join('');
+  } else ex.style.display='none';
+  renderS2Selected();
+}
+function toggleSetupPlayer(id){
+  const idx=setupSelectedIds.indexOf(id);
+  if(idx>=0)setupSelectedIds.splice(idx,1);else setupSelectedIds.push(id);
+  buildSetupS2();
+}
+function addPlayerInline(){
+  const inp=document.getElementById('s2-pname'),name=inp.value.trim();
+  if(!name){toast('Digite um nome','red');return;}
+  if(players.find(p=>p.name.toLowerCase()===name.toLowerCase())){toast('Jogador já existe','red');return;}
+  const p={id:Date.now(),name,color:newPlayerColor};
+  players.push(p);sv();setupSelectedIds.push(p.id);inp.value='';buildSetupS2();toast(`${name} adicionado ✓`);
+}
+function renderS2Selected(){
+  const w=document.getElementById('s2-selected');
+  const l=document.getElementById('s2-sel-list');
+  const nb=document.getElementById('s2-next');
+  if(!setupSelectedIds.length){w.style.display='none';nb.style.display='none';return;}
+  w.style.display='block';nb.style.display='flex';
+  nb.textContent=`Jogar com ${setupSelectedIds.length} Jogador${setupSelectedIds.length>1?'es':''} →`;
+  l.innerHTML=setupSelectedIds.map(id=>{
+    const p=players.find(pl=>pl.id===id);if(!p)return'';
+    return `<button class="chip" onclick="toggleSetupPlayer(${id})" aria-label="Remover ${p.name}" style="cursor:pointer">
+      <div class="chip-dot" style="background:${p.color}"></div>${p.name} ✕
+    </button>`;
+  }).join('');
+}
+function buildColorPicker(cid,varName){
+  const colors=COLORS;
+  const cur=varName==='newPlayerColor'?newPlayerColor:plNewColor;
+  document.getElementById(cid).innerHTML=colors.map(c=>`
+    <button class="color-opt${c===cur?' on':''}" style="background:${c}" onclick="${varName==='newPlayerColor'?'pickColor':'plPickColor'}('${c}',this,'${cid}')" aria-label="Cor ${c}" title="${c}"></button>
+  `).join('');
+}
+function pickColor(c,el,cid){newPlayerColor=c;document.querySelectorAll(`#${cid} .color-opt`).forEach(d=>d.classList.remove('on'));el.classList.add('on');}
+
+// ═══ TABLE ═══
+function openMesa(id){activeMesa=id;screenStack.push(()=>renderHome());renderTableScreen();}
+function renderTableScreen(){
+  activeGame=ld('pz-active',null);
+  const m=mesas.find(m=>m.id===activeMesa);if(!m)return;
+  setHdr(m.name,true);show('table');setBottomNav('mesa');updateBnavActive('jogos');tableTab('jogos');
+}
+function tableTab(tab){
+  ['jogos','placar','cfg'].forEach(t=>{
+    document.getElementById('tab-'+t).style.display=t===tab?'block':'none';
+    const b=document.getElementById('tb-'+t);
+    b.classList.toggle('on',t===tab);b.setAttribute('aria-selected',String(t===tab));
+  });
+  updateBnavActive(tab);
+  if(tab==='jogos')renderJogosTab();
+  if(tab==='placar')renderLB();
+  if(tab==='cfg')renderCfg();
+}
+function renderJogosTab(){
+  activeGame=ld('pz-active',null);
+  const m=mesas.find(m=>m.id===activeMesa);if(!m)return;
+  const banner=document.getElementById('table-active-banner');
+  const nb=document.getElementById('new-game-btn');
+  if(activeGame&&activeGame.mesaId===activeMesa){
+    banner.innerHTML=`<button onclick="goToActiveGame()" style="width:100%;text-align:left;margin-bottom:14px;background:var(--purplebg);border:1.5px solid var(--purple);border-radius:var(--r-xl);padding:14px 16px;display:flex;align-items:center;gap:12px;cursor:pointer" aria-label="Retomar jogo">
+      <div class="pulse"></div>
+      <div style="flex:1">
+        <div style="font-weight:700;color:var(--purple)">Jogo em Andamento</div>
+        <div style="font-size:.72rem;color:var(--text2);margin-top:2px;font-variant-numeric:tabular-nums">${activeGame.rounds.length} rodadas · ${activeGame.finishOrder.length}/${activeGame.playerIds.length} saíram</div>
+      </div>
+      <span class="ibtn" style="background:var(--purplebg);color:var(--purple);border-color:var(--purple)">Continuar →</span>
+    </button>`;
+    nb.style.display='none';
+  } else {banner.innerHTML='';nb.style.display='flex';}
+  const hist=games.filter(g=>g.mesaId===activeMesa).reverse();
+  const el=document.getElementById('table-history');
+  if(!hist.length){el.innerHTML='<p style="text-align:center;color:var(--text3);font-size:.8rem;padding:24px 0">Nenhum jogo ainda</p>';return;}
+  el.innerHTML=hist.map((g,i)=>{
+    const total=g.playerIds.length;
+    const badges=g.finishOrder.map((pid,pos)=>{
+      const p=players.find(pl=>pl.id===pid);
+      const info=posName(pos,total);
+      return `<span class="badge ${info.cls}" style="display:inline-flex;align-items:center;gap:3px">${info.svg||info.icon} ${p?.name||'?'} ${ptsStr(pos,total)}pt</span>`;
+    }).join('');
+    const gn=hist.length-i; // newest = highest number
+    const isNewest=i===0;
+    const vars=[(g.wise?'Wise':''),(g.varQty?'Qtd.Var':'')].filter(Boolean).join(' + ');
+    return `<div class="hist-game">
+      <button class="hist-hdr" onclick="toggleHist(this)" aria-expanded="false" style="width:100%;text-align:left">
+        <div style="flex:1">
+          <div style="font-weight:700;font-size:.92rem;display:flex;align-items:center;gap:7px">
+            Jogo #${gn}
+            ${isNewest?'<span class="badge green" style="font-size:.58rem">Último</span>':''}
+            ${vars?'<span class="badge purple" style="font-size:.58rem">'+vars+'</span>':''}
+          </div>
+          <div style="font-size:.7rem;color:var(--text2);margin-top:2px;font-variant-numeric:tabular-nums">${fmtDT(g.date)} · ${g.rounds.length} rodadas</div>
+        </div>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="hist-body">
+        <div class="hist-badges">${badges}</div>
+        ${g.rounds.length?`<div style="margin-top:14px"><div class="sec-label">Rodadas</div>${
+          [...g.rounds].map((r,ri)=>{
+            const p=players.find(pl=>pl.id===r.winnerId);
+            return `<div class="round-row">
+              <span class="r-n">#${ri+1}</span>
+              <div class="av av-xs" style="background:${p?.color||'#666'}">${p?.name[0]||'?'}</div>
+              <span style="flex:1;font-size:.82rem;font-weight:600;min-width:0">${p?.name||'?'}${r.leftId===r.winnerId?' 🏁':''}</span>
+              ${r.card?`<span class="r-card">${r.card}</span>`:''}
+            </div>`;
+          }).join('')
+        }</div>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+function toggleHist(btn){
+  const body=btn.nextElementSibling;
+  const open=body.classList.toggle('on');
+  btn.setAttribute('aria-expanded',String(open));
+}
+
+// ═══ GAME ═══
+function newGame(){
+  const m=mesas.find(m=>m.id===activeMesa);if(!m)return;
+  activeGame={
+    id:Date.now(),mesaId:activeMesa,mesaName:m.name,date:new Date().toISOString(),
+    playerIds:[...m.playerIds],rounds:[],finishOrder:[],
+    wise:!!(m.wise),varQty:!!(m.varQty)
+  };
+  sv();goToActiveGame();
+}
+function goToActiveGame(){
+  activeGame=ld('pz-active',null);if(!activeGame)return;
+  screenStack.push(()=>{activeMesa=activeGame?.mesaId;renderTableScreen();});
+  renderGameScreen();
+}
+function renderGameScreen(){
+  if(!activeGame)return;
+  const m=mesas.find(m=>m.id===activeGame.mesaId);
+  setHdr(m?m.name:'Jogo',true);show('game');setBottomNav('game');updateBnavActive('');
+  activeWise=!!(activeGame.wise);
+  activeVarQty=!!(activeGame.varQty);
+  buildCardPicker();
+  const total=activeGame.playerIds.length;
+  const ps=activeGame.playerIds.map(id=>players.find(p=>p.id===id)).filter(Boolean);
+  const finished=activeGame.finishOrder;
+  const remaining=ps.filter(p=>!finished.includes(p.id));
+
+  // Finish strip + seat banner
+  const sw=document.getElementById('finish-strip-wrap');
+  const seatB=document.getElementById('seat-banner');
+  const seatL=document.getElementById('seat-list');
+  if(finished.length){
+    sw.style.display='block';
+    document.getElementById('finish-strip').innerHTML=finished.map((pid,pos)=>{
+      const p=players.find(pl=>pl.id===pid);
+      const info=posName(pos,total);
+      const ptv=pts(pos,total);
+      const col=pos===0?'var(--accent)':pos===total-1?'var(--red)':'var(--text2)';
+      const lr=activeGame.rounds.find(r=>r.leftId===pid);
+      return `<div class="finish-row">
+        <div class="f-pos" style="color:${col}">${pos+1}</div>
+        <div class="av av-md" style="background:${p?.color||'#666'}">${p?.name[0]||'?'}</div>
+        <div class="f-info">
+          <div class="f-name">${p?.name||'?'}</div>
+          <div class="f-role" style="display:flex;align-items:center;gap:4px">${info.svg?'<span style="color:'+col+'">'+info.svg+'</span>':''}<span>${info.n}${lr&&lr.card?' · '+lr.card:''}</span></div>
+        </div>
+        <div class="f-pts" style="color:${ptv>=0?'var(--green)':'var(--red)'}">${ptsStr(pos,total)}</div>
+        <button class="f-undo" onclick="undoFinish(${pid})" aria-label="Desfazer saída de ${p?.name}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.59"/></svg>
+        </button>
+      </div>`;
+    }).join('');
+    seatB.classList.add('on');
+    seatL.innerHTML=finished.map((pid,i)=>{
+      const p=players.find(pl=>pl.id===pid);
+      const col=i===0?'var(--accent)':i===finished.length-1?'var(--red)':'var(--text)';
+      return `<div class="seat-chip"><span class="seat-n">${i+1}</span><div class="av av-xs" style="background:${p?.color||'#666'}">${p?.name[0]||'?'}</div><span style="color:${col}">${p?.name||'?'}</span></div>`;
+    }).join('')+(remaining.length?remaining.map((p,i)=>`<div class="seat-chip" style="opacity:.35"><span class="seat-n">${finished.length+i+1}</span><div class="av av-xs" style="background:${p.color}">${p.name[0]}</div><span style="color:var(--text3)">${p.name}</span></div>`).join(''):'');
+  } else {sw.style.display='none';seatB.classList.remove('on');}
+
+  // Round logger
+  const rl=document.getElementById('round-logger');
+  if(remaining.length){
+    rl.style.display='block';
+    playerLeftThisRound=false;selectedWinner=null;
+    document.getElementById('winner-grid').innerHTML=remaining.map(p=>`
+      <button class="winner-btn" id="wb-${p.id}" onclick="selectWinner(${p.id})" aria-pressed="false" aria-label="Selecionar ${p.name} como vencedor">
+        <div class="av av-sm" style="background:${p.color}">${p.name[0]}</div>
+        <div class="wbn">${p.name}</div>
+      </button>`).join('');
+    document.getElementById('left-toggle-row').style.display='none';
+    updateLeftToggle();
+  } else rl.style.display='none';
+
+  // Rounds list
+  const rw=document.getElementById('rounds-wrap');
+  if(activeGame.rounds.length){
+    rw.style.display='block';
+    document.getElementById('rounds-count-lbl').textContent=`Rodadas (${activeGame.rounds.length})`;
+    document.getElementById('rounds-list').innerHTML=[...activeGame.rounds].reverse().map((r,i)=>{
+      const p=players.find(pl=>pl.id===r.winnerId);
+      const rn=activeGame.rounds.length-i;
+      return `<div class="round-row">
+        <span class="r-n">#${rn}</span>
+        <div class="av av-xs" style="background:${p?.color||'#666'}">${p?.name[0]||'?'}</div>
+        <span style="flex:1;font-size:.82rem;font-weight:600;min-width:0">${p?.name||'?'}${r.leftId===r.winnerId?' 🏁':''}</span>
+        ${r.card?`<span class="r-card">${r.card}</span>`:''}
+        ${i===0?`<button class="r-undo" onclick="undoRound()" aria-label="Desfazer última rodada"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.59"/></svg></button>`:''}
+      </div>`;
+    }).join('');
+  } else rw.style.display='none';
+
+  const fb=document.getElementById('finish-game-btn');
+  const allDone=remaining.length===0;
+  fb.textContent=allDone?'✓ Finalizar Jogo e Salvar Pontos':'Encerrar Jogo';
+  fb.className='btn-primary '+(allDone?'btn-green':'btn-ghost');
+}
+
+function selectWinner(id){
+  selectedWinner=id;playerLeftThisRound=false;
+  document.querySelectorAll('.winner-btn').forEach(b=>{b.classList.remove('selected');b.setAttribute('aria-pressed','false');});
+  const wb=document.getElementById('wb-'+id);wb?.classList.add('selected');wb?.setAttribute('aria-pressed','true');
+  const row=document.getElementById('left-toggle-row');row.style.display='flex';
+  const p=players.find(pl=>pl.id===id);
+  document.getElementById('left-toggle-label').textContent=`${p?p.name:'Jogador'} saiu nesta rodada?`;
+  updateLeftToggle();
+}
+function togglePlayerLeft(){playerLeftThisRound=!playerLeftThisRound;updateLeftToggle();}
+function updateLeftToggle(){
+  const row=document.getElementById('left-toggle-row');
+  const icon=document.getElementById('left-toggle-icon');
+  if(!row||!icon)return;
+  row.classList.toggle('on',playerLeftThisRound);
+  row.setAttribute('aria-checked',String(playerLeftThisRound));
+  icon.style.color=playerLeftThisRound?'#fff':'transparent';
+  icon.style.background=playerLeftThisRound?'var(--green)':'transparent';
+  icon.style.borderColor=playerLeftThisRound?'var(--green)':'var(--border2)';
+}
+function logRound(){
+  if(!activeGame)return;
+  if(!selectedWinner){toast('Selecione o vencedor da rodada','red');return;}
+  const card=getSelectedCard();
+  const round={winnerId:selectedWinner,card,leftId:playerLeftThisRound?selectedWinner:null,qty:selectedMult||'Simples'};
+  activeGame.rounds.push(round);
+  if(playerLeftThisRound&&!activeGame.finishOrder.includes(selectedWinner))activeGame.finishOrder.push(selectedWinner);
+  selectedMult=null;selectedRank=null;selectedWinner=null;playerLeftThisRound=false;sv();
+  const rem=activeGame.playerIds.filter(id=>!activeGame.finishOrder.includes(id));
+  if(rem.length===1){activeGame.finishOrder.push(rem[0]);sv();renderGameScreen();toast('Finalizando…');setTimeout(()=>finishGame(),1200);return;}
+  if(rem.length===0){sv();renderGameScreen();toast('Finalizando…');setTimeout(()=>finishGame(),1200);return;}
+  renderGameScreen();
+}
+function undoRound(){
+  if(!activeGame||!activeGame.rounds.length)return;
+  const last=activeGame.rounds.pop();
+  if(last.leftId)activeGame.finishOrder=activeGame.finishOrder.filter(id=>id!==last.leftId);
+  sv();renderGameScreen();
+}
+function undoFinish(pid){
+  if(!activeGame)return;
+  activeGame.finishOrder=activeGame.finishOrder.filter(id=>id!==pid);
+  activeGame.rounds.forEach(r=>{if(r.leftId===pid)r.leftId=null;});
+  sv();renderGameScreen();
+}
+function finishGame(){
+  if(!activeGame)return;
+  const g=activeGame;const total=g.playerIds.length;
+  const m=mesas.find(m=>m.id===g.mesaId);if(!m.stats)m.stats={};
+  g.finishOrder.forEach((pid,pos)=>{
+    if(!m.stats[pid])m.stats[pid]={games:0,wins:0,points:0};
+    const s=m.stats[pid];s.games++;s.points=Math.max(0,s.points+pts(pos,total));if(pos===0)s.wins++;
+  });
+  g.playerIds.filter(id=>!g.finishOrder.includes(id)).forEach(id=>{if(!m.stats[id])m.stats[id]={games:0,wins:0,points:0};m.stats[id].games++;});
+  games.push(g);activeGame=null;sv();activeMesa=g.mesaId;renderTableScreen();toast('Jogo salvo! Pontos atualizados ✓');
+}
+function confirmAbandon(){
+  const existing=document.getElementById('abandon-confirm');
+  if(existing){existing.remove();return;}
+  const d=document.createElement('div');d.id='abandon-confirm';d.className='inline-confirm';
+  d.innerHTML='<p>Cancelar este jogo? Os dados serão perdidos.</p><button class="ibtn red" onclick="doAbandon()">Sim</button><button class="ibtn" onclick="document.getElementById(&quot;abandon-confirm&quot;)?.remove()">Não</button>';
+  document.getElementById('finish-game-btn').after(d);
+}
+function doAbandon(){const mid=activeGame?.mesaId||activeMesa;activeGame=null;sv();activeMesa=mid;if(activeMesa)renderTableScreen();else renderHome();}
+
+// ═══ CARD PICKER ═══
+function buildCardPicker(){
+  selectedMult=null;selectedRank=null;updateCardLabel();
+  // In Wise mode: A is strongest (shown last, highlighted); 2 is weakest (shown first, dimmed)
+  // In standard: 2 is strongest
+  const ranks=activeWise
+    ? ['2','3','4','5','6','7','8','9','10','J','Q','K','A']  // 2=weakest, A=strongest
+    : ['2','3','4','5','6','7','8','9','10','J','Q','K','A']; // 2=strongest (same array, label differs)
+  const strongCard=activeWise?'A':'2';
+  const weakCard=activeWise?'2':null;
+  document.getElementById('rank-picker').innerHTML=ranks.map(r=>{
+    const isStrong=r===strongCard;
+    const isWeak=r===weakCard;
+    const extra=isStrong?' style="color:var(--accent);border-color:var(--accent);background:var(--accentbg)"'
+                :isWeak?' style="color:var(--text3);border-color:var(--border)"':'';
+    const label=isStrong?(activeWise?'A (Wise)':'2 (mais forte)'):r;
+    return `<button class="crd" id="rpick-${r}" onclick="pickRank('${r}')" aria-pressed="false" aria-label="Carta ${r}"${extra}>${r}</button>`;
+  }).join('');
+  // VarQty: show multiplier row label differently
+  const multLabel=activeVarQty?'Quantidade + Tipo':'Tipo (padrão: Simples)';
+  document.getElementById('mult-picker').innerHTML=MULTIPLIERS.map(m=>`<button class="crd" id="mpick-${m}" onclick="pickMult('${m}')" aria-pressed="false" aria-label="${m}">${m}</button>`).join('');
+  document.getElementById('mult-row').style.display='none';
+  // Update mult row label
+  const multLblEl=document.querySelector('#mult-row .sec-label span');
+  if(multLblEl) multLblEl.textContent=activeVarQty?'(define quantidade e tipo)':'(padrão: Simples)';
+  // Show variation badges in game
+  renderVariationBadges();
+}
+
+function renderVariationBadges(){
+  let el=document.getElementById('game-var-badges');
+  if(!el){
+    el=document.createElement('div');
+    el.id='game-var-badges';
+    el.style.cssText='display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;';
+    const rl=document.getElementById('round-logger');
+    if(rl) rl.before(el);
+  }
+  el.innerHTML='';
+  if(activeWise){
+    const b=document.createElement('span');
+    b.className='badge purple';b.textContent='♠ Wise — A mais forte';
+    el.appendChild(b);
+  }
+  if(activeVarQty){
+    const b=document.createElement('span');
+    b.className='badge blue';b.textContent='⬆ Quantidade variável';
+    el.appendChild(b);
+  }
+}
+function pickRank(r){
+  selectedRank=selectedRank===r?null:r;selectedMult=null;
+  document.querySelectorAll('#rank-picker .crd').forEach(b=>{b.classList.remove('on-rank');b.setAttribute('aria-pressed','false');});
+  document.querySelectorAll('#mult-picker .crd').forEach(b=>{b.classList.remove('on-mult');b.setAttribute('aria-pressed','false');});
+  if(selectedRank){document.getElementById('rpick-'+r)?.classList.add('on-rank');document.getElementById('rpick-'+r)?.setAttribute('aria-pressed','true');}
+  document.getElementById('mult-row').style.display=selectedRank?'block':'none';
+  updateCardLabel();
+}
+function pickMult(m){
+  selectedMult=selectedMult===m?null:m;
+  document.querySelectorAll('#mult-picker .crd').forEach(b=>{b.classList.remove('on-mult');b.setAttribute('aria-pressed','false');});
+  if(selectedMult){document.getElementById('mpick-'+m)?.classList.add('on-mult');document.getElementById('mpick-'+m)?.setAttribute('aria-pressed','true');}
+  updateCardLabel();
+}
+function getSelectedCard(){if(!selectedRank)return null;if(!selectedMult)return selectedRank;return `${selectedRank} ${selectedMult}`;}
+function updateCardLabel(){const el=document.getElementById('selected-card-label');if(!el)return;const c=getSelectedCard();el.textContent=c?`🃏 ${c}`:'—';el.style.color=c?'var(--accent)':'var(--text3)';}
+
+// ═══ LEADERBOARD ═══
+function renderLB(){
+  const m=mesas.find(m=>m.id===activeMesa);if(!m)return;
+  const stats=m.stats||{},mg=games.filter(g=>g.mesaId===activeMesa);
+  const totalPts=Object.values(stats).reduce((s,v)=>s+v.points,0);
+  document.getElementById('lb-stats').innerHTML=`
+    <div class="stat-box"><div class="stat-v" style="font-variant-numeric:tabular-nums">${mg.length}</div><div class="stat-l">Jogos</div></div>
+    <div class="stat-box"><div class="stat-v">${m.playerIds.length}</div><div class="stat-l">Jogadores</div></div>
+    <div class="stat-box"><div class="stat-v" style="font-variant-numeric:tabular-nums">${totalPts}</div><div class="stat-l">Pontos</div></div>`;
+  const sorted=m.playerIds.map(id=>{const p=players.find(pl=>pl.id===id);const s=stats[id]||{games:0,wins:0,points:0};return{...p,...s,id};}).sort((a,b)=>b.points-a.points||b.wins-a.wins);
+  const rk=['gold','silver','bronze'];
+  const posIcons=['👑','🥈','🥉'];
+  document.getElementById('lb-list').innerHTML=sorted.map((p,i)=>{
+    const wr=p.games?Math.round(p.wins/p.games*100):0;
+    const posDisplay=i<3
+      ? `<span style="font-size:1.2rem;line-height:1">${posIcons[i]}</span>`
+      : `<span class="lb-pos ${rk[i]||''}">${i+1}</span>`;
+    const posInfo=posName(i,sorted.length);
+    return `<div class="lb-row ${i===0?'first':''}">
+      <div style="min-width:32px;display:flex;align-items:center;justify-content:center">${posDisplay}</div>
+      <div class="av av-md" style="background:${p.color}">${p.name?.[0]||'?'}</div>
+      <div class="lb-info">
+        <div class="lb-name" style="display:flex;align-items:center;gap:6px">
+          ${p.name||'?'}
+          ${i===0?'<span style="display:inline-flex;align-items:center;color:var(--accent)">'+POS_ICONS.crown+'</span>':''}
+          ${i===sorted.length-1&&sorted.length>2?'<span style="display:inline-flex;align-items:center;color:var(--red)">'+POS_ICONS.skull+'</span>':''}
+        </div>
+        <div class="lb-meta">${p.games} jogos · ${p.wins} presidências · ${wr}% win</div>
+      </div>
+      <div style="text-align:right">
+        <div class="lb-pts">${p.points}</div>
+        <div class="lb-pts-l">pts</div>
+      </div>
+    </div>`;
+  }).join('')||'<p style="text-align:center;color:var(--text3);font-size:.8rem;padding:20px 0">Nenhum resultado ainda</p>';
+  if(mg.length){
+    const tps=m.playerIds.map(id=>players.find(p=>p.id===id)).filter(Boolean);
+    const hdrs=tps.map(p=>`<th><div style="display:flex;flex-direction:column;align-items:center;gap:3px"><div class="av av-xs" style="background:${p.color}">${p.name[0]}</div><span>${p.name}</span></div></th>`).join('');
+    const rows=[...mg].reverse().map((g,gi)=>{
+      const tot=g.playerIds.length;
+      const cells=tps.map(p=>{
+        const pos=g.finishOrder.indexOf(p.id);
+        if(pos===-1)return`<td style="color:var(--text3)">—</td>`;
+        const info=posName(pos,tot);const ptv=pts(pos,tot);
+        const col=pos===0?'var(--accent)':pos===tot-1?'var(--red)':'var(--text2)';
+        return `<td><div class="pos-cell" style="color:${col}">${info.icon}</div><div style="font-size:.6rem;color:${ptv>=0?'var(--green)':'var(--red)'};font-variant-numeric:tabular-nums">${ptsStr(pos,tot)}</div></td>`;
+      }).join('');
+      return`<tr><td style="color:var(--text2);font-size:.7rem;font-variant-numeric:tabular-nums">#${mg.length-gi}<br><span style="font-size:.6rem;color:var(--text3)">${fmtDT(g.date)}</span></td>${cells}</tr>`;
+    }).join('');
+    document.getElementById('lb-list').innerHTML+=`<div style="margin-top:22px"><div class="sec-label">Resultado por Jogo</div><div style="overflow-x:auto;border-radius:var(--r-lg);border:1px solid var(--border)"><table class="gtable"><thead><tr><th>Jogo</th>${hdrs}</tr></thead><tbody>${rows}</tbody></table></div></div>`;
+  }
+}
+
+// ═══ CONFIG ═══
+function renderCfg(){
+  const m=mesas.find(m=>m.id===activeMesa);if(!m)return;
+  cfgDecks=m.decks||1;
+  document.getElementById('cfg-name').value=m.name;
+  document.getElementById('cfgDeckVal').textContent=cfgDecks;
+  // Variation toggles
+  const wiseEl=document.getElementById('cfg-wise');
+  const varEl=document.getElementById('cfg-varqty');
+  if(wiseEl) wiseEl.checked=!!(m.wise);
+  if(varEl)  varEl.checked=!!(m.varQty);
+  const ps=m.playerIds.map(id=>players.find(p=>p.id===id)).filter(Boolean);
+  document.getElementById('cfg-players').innerHTML=ps.map(p=>`
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)" id="prow-${p.id}">
+      <div class="av av-sm" style="background:${p.color}">${p.name[0]}</div>
+      <div style="flex:1;font-weight:600;font-size:.9rem;min-width:0" id="pname-${p.id}">${p.name}</div>
+      <button class="ibtn blue" onclick="startEditName(${p.id})">Editar</button>
+      <button class="ibtn danger" onclick="cfgRemove(${p.id})">Remover</button>
+    </div>`).join('');
+  const avail=players.filter(p=>!m.playerIds.includes(p.id));
+  document.getElementById('cfg-add').innerHTML=avail.length
+    ?avail.map(p=>`<button class="chip" onclick="cfgAdd(${p.id})" style="cursor:pointer;border-color:var(--green);color:var(--green)"><div class="chip-dot" style="background:${p.color}"></div>+ ${p.name}</button>`).join('')
+    :'<p style="font-size:.75rem;color:var(--text3)">Todos os jogadores já estão na mesa</p>';
+  const np=m.playerIds.length,nd=m.decks||1,tot=nd*52,each=Math.floor(tot/np),left=tot%np;
+  document.getElementById('cfg-calc').innerHTML=`
+    <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:.85rem"><span style="color:var(--text2)">Baralhos</span><strong style="font-variant-numeric:tabular-nums">${nd}</strong></div>
+    <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:.85rem"><span style="color:var(--text2)">Total de cartas</span><strong style="font-variant-numeric:tabular-nums">${tot}</strong></div>
+    <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:.85rem"><span style="color:var(--text2)">Jogadores</span><strong style="font-variant-numeric:tabular-nums">${np}</strong></div>
+    <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:.85rem"><span style="color:var(--text2)">Sobra</span><strong style="color:${left?'var(--accent)':'var(--green)'};font-variant-numeric:tabular-nums">${left}</strong></div>
+    <div style="display:flex;justify-content:space-between;padding:10px 0;font-size:1rem"><span style="color:var(--text)">Por jogador</span><strong style="color:var(--accent);font-variant-numeric:tabular-nums">${each} cartas</strong></div>
+    <p style="font-size:.72rem;color:${left?'var(--accent)':'var(--green)'}">${left?`⚠ Remova ${left} carta(s) antes de distribuir`:'✓ Divide exato!'}</p>`;
+}
+function adjCfgDecks(d){cfgDecks=Math.max(1,Math.min(6,cfgDecks+d));document.getElementById('cfgDeckVal').textContent=cfgDecks;}
+function saveCfg(){
+  const m=mesas.find(m=>m.id===activeMesa);if(!m)return;
+  const name=document.getElementById('cfg-name').value.trim();
+  if(!name){toast('Digite um nome','red');return;}
+  m.name=name;m.decks=cfgDecks;sv();renderCfg();setHdr(m.name,true);toast('Salvo ✓');
+}
+function saveCfgVariations(){
+  const m=mesas.find(m=>m.id===activeMesa);if(!m)return;
+  m.wise  =document.getElementById('cfg-wise')?.checked||false;
+  m.varQty=document.getElementById('cfg-varqty')?.checked||false;
+  sv();
+  const v=[];if(m.wise)v.push('Wise');if(m.varQty)v.push('Qtd. variável');
+  toast(v.length?`Variações: ${v.join(' + ')}`:'Regras padrão ativadas');
+}
+function cfgRemove(pid){
+  const m=mesas.find(m=>m.id===activeMesa);if(!m)return;
+  if(m.playerIds.length<=2){toast('Mínimo 2 jogadores','red');return;}
+  m.playerIds=m.playerIds.filter(id=>id!==pid);sv();renderCfg();
+}
+function cfgAdd(pid){const m=mesas.find(m=>m.id===activeMesa);if(!m)return;if(!m.playerIds.includes(pid)){m.playerIds.push(pid);sv();renderCfg();}}
+function deleteTable(){
+  const existing=document.getElementById('del-mesa-confirm');if(existing){existing.remove();return;}
+  const d=document.createElement('div');d.id='del-mesa-confirm';d.className='inline-confirm';
+  d.innerHTML='<p>Excluir esta mesa e todo o histórico?</p><button class="ibtn red" onclick="doDeleteTable()">Sim</button><button class="ibtn" onclick="document.getElementById(&quot;del-mesa-confirm&quot;)?.remove()">Não</button>';
+  document.querySelector('[onclick="deleteTable()"]').after(d);
+}
+function doDeleteTable(){
+  mesas=mesas.filter(m=>m.id!==activeMesa);games=games.filter(g=>g.mesaId!==activeMesa);
+  if(activeGame&&activeGame.mesaId===activeMesa)activeGame=null;sv();renderHome();
+}
+function startEditName(pid){
+  const p=players.find(pl=>pl.id===pid);if(!p)return;
+  const el=document.getElementById('pname-'+pid);if(!el)return;
+  el.innerHTML=`<input class="edit-input" id="einput-${pid}" value="${p.name}" maxlength="20"
+    onkeydown="if(event.key==='Enter')saveEditName(${pid});if(event.key==='Escape')renderCfg()" aria-label="Novo nome"/>
+    <button class="ibtn green" onclick="saveEditName(${pid})" aria-label="Confirmar">✓</button>
+    <button class="ibtn" onclick="renderCfg()">✕</button>`;
+  document.getElementById('einput-'+pid)?.focus();
+}
+function saveEditName(pid){
+  const inp=document.getElementById('einput-'+pid);if(!inp)return;
+  const n=inp.value.trim();if(!n){toast('Nome vazio','red');return;}
+  if(players.find(pl=>pl.id!==pid&&pl.name.toLowerCase()===n.toLowerCase())){toast('Nome já existe','red');return;}
+  const p=players.find(pl=>pl.id===pid);if(!p)return;
+  p.name=n;sv();renderCfg();toast(`Nome atualizado ✓`);
+}
+
+// ═══ PLAYERS SCREEN ═══
+function renderPlayersScreen(){
+  const hasMesaCtx=activeMesa&&screenStack.length>0;
+  setHdr('Jogadores',hasMesaCtx);show('players');setBottomNav('players');updateBnavActive('players');
+  buildColorPicker('pl-colors','plNewColor');renderPlList();
+}
+function plPickColor(c,el,cid){plNewColor=c;document.querySelectorAll(`#${cid} .color-opt`).forEach(d=>d.classList.remove('on'));el.classList.add('on');}
+function plAddPlayer(){
+  const inp=document.getElementById('pl-newname'),name=inp.value.trim();
+  if(!name){toast('Digite um nome','red');return;}
+  if(players.find(p=>p.name.toLowerCase()===name.toLowerCase())){toast('Jogador já existe','red');return;}
+  players.push({id:Date.now(),name,color:plNewColor});sv();inp.value='';renderPlList();toast(`${name} adicionado ✓`);
+}
+function renderPlList(){
+  const el=document.getElementById('pl-list');if(!el)return;
+  if(!players.length){el.innerHTML='<p style="text-align:center;color:var(--text3);font-size:.8rem;padding:28px 0">Nenhum jogador ainda</p>';return;}
+  el.innerHTML=players.map(p=>`
+    <div class="card card-sm" style="display:flex;align-items:center;gap:12px" id="plrow-${p.id}">
+      <div class="av av-md" style="background:${p.color}">${p.name[0].toUpperCase()}</div>
+      <div style="flex:1;font-weight:600;font-size:.92rem;min-width:0" id="plname-${p.id}">${p.name}</div>
+      <button class="ibtn blue" onclick="plStartEdit(${p.id})">Editar</button>
+      <button class="ibtn danger" onclick="plAskDelete(${p.id})">Remover</button>
+    </div>`).join('');
+}
+function plAskDelete(pid){
+  const row=document.getElementById('plrow-'+pid);if(!row)return;
+  const p=players.find(pl=>pl.id==pid);if(!p)return;
+  row.innerHTML=`<div style="flex:1;font-size:.85rem;color:var(--red)">Remover <strong>${p.name}</strong>?</div>
+    <button class="ibtn red" onclick="plDelete(${pid})">Sim</button>
+    <button class="ibtn" onclick="renderPlList()">Não</button>`;
+}
+function plStartEdit(pid){
+  const p=players.find(pl=>pl.id==pid);if(!p)return;
+  const el=document.getElementById('plname-'+pid);if(!el)return;
+  el.innerHTML=`<input class="edit-input" id="pledit-${pid}" value="${p.name}" maxlength="20"
+    onkeydown="if(event.key==='Enter')plSaveEdit(${pid});if(event.key==='Escape')renderPlList()" aria-label="Novo nome"/>
+    <button class="ibtn green" onclick="plSaveEdit(${pid})" style="margin-left:6px">✓</button>
+    <button class="ibtn" onclick="renderPlList()">✕</button>`;
+  document.getElementById('pledit-'+pid)?.focus();
+}
+function plSaveEdit(pid){
+  const inp=document.getElementById('pledit-'+pid);if(!inp)return;
+  const n=inp.value.trim();if(!n){toast('Nome vazio','red');return;}
+  if(players.find(pl=>pl.id!=pid&&pl.name.toLowerCase()===n.toLowerCase())){toast('Nome já existe','red');return;}
+  const p=players.find(pl=>pl.id==pid);if(!p)return;
+  p.name=n;sv();renderPlList();toast(`Nome atualizado ✓`);
+}
+function plDelete(pid){
+  players=players.filter(p=>p.id!=pid);mesas.forEach(m=>{m.playerIds=m.playerIds.filter(id=>id!=pid);});
+  sv();renderPlList();toast('Jogador removido','red');
+}
+
+// ═══ RULES SCREEN ═══
+function renderRulesScreen(){
+  setHdr('Regras',false);
+  show('rules');
+  setBottomNav('rules');
+  updateBnavActive('rules');
+}
+
+// ═══ HELPERS ═══
+function todayStr(){return new Intl.DateTimeFormat('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric'}).format(new Date());}
+function fmtDT(iso){const d=new Date(iso);return new Intl.DateTimeFormat('pt-BR',{day:'2-digit',month:'2-digit'}).format(d)+' '+new Intl.DateTimeFormat('pt-BR',{hour:'2-digit',minute:'2-digit'}).format(d);}
+
+
+// ═══ SETUP STEP 1 — player count + card calc ═══
+let setupPlayerCount=4;
+function adjPlayers(d){
+  setupPlayerCount=Math.max(2,Math.min(12,setupPlayerCount+d));
+  document.getElementById('playerCountVal').textContent=setupPlayerCount;
+  updateS1Calc();
+}
+function adjDecks(d){
+  setupDecks=Math.max(1,Math.min(6,setupDecks+d));
+  document.getElementById('deckVal').textContent=setupDecks;
+  updateS1Calc();
+}
+function updateS1Calc(){
+  const np=setupPlayerCount,nd=setupDecks,tot=nd*52,each=Math.floor(tot/np),left=tot%np;
+  const grid=document.getElementById('s1-calc-grid');if(!grid)return;
+  grid.innerHTML=`
+    <div class="calc-result"><span>Total de cartas</span><strong>${tot}</strong></div>
+    <div class="calc-result"><span>Jogadores</span><strong>${np}</strong></div>
+    <div class="calc-result"><span>Cartas por jogador</span><strong style="color:var(--accent)">${each}</strong></div>
+    <div class="calc-result"><span>Sobram</span><strong style="color:${left?'var(--accent)':'var(--green)'}">${left}</strong></div>
+    <div style="grid-column:1/-1;padding-top:4px">
+      ${left
+        ?'<span class="calc-warn">⚠ Remova '+left+' carta(s) antes de distribuir</span>'
+        :'<span class="calc-ok">✓ Divide exato — todos com '+each+' cartas</span>'}
+    </div>`;
+}
+
+// ═══ SETUP STEP 2 — slot-based player inputs with autocomplete ═══
+let slotData=[]; // [{id,name,color,isNew}] per slot
+
+function buildSlots(){
+  slotData=Array(setupPlayerCount).fill(null).map(()=>({id:null,name:'',color:COLORS[Math.floor(Math.random()*COLORS.length)],isNew:false}));
+  renderSlots();
+}
+
+function renderSlots(){
+  const container=document.getElementById('s2-slots');
+  container.innerHTML=slotData.map((_,i)=>buildSlotHTML(i)).join('');
+  checkS2Ready();
+}
+
+function buildSlotHTML(i){
+  const s=slotData[i];
+  const filled=s.name.trim().length>0;
+  return `<div class="player-slot${filled?' filled':''}" id="slot-${i}">
+    <div class="slot-num">${i+1}</div>
+    <div class="slot-input-wrap">
+      <input class="slot-input" id="sinp-${i}" type="text" placeholder="Jogador ${i+1}…" maxlength="20"
+        value="${s.name}" autocomplete="off" spellcheck="false"
+        oninput="onSlotInput(${i},this.value)"
+        onkeydown="onSlotKey(event,${i})"
+        onfocus="openSlotDD(${i})"
+        onblur="closeSlotDD(${i})" />
+      <div class="slot-dropdown" id="sdd-${i}"></div>
+    </div>
+    ${filled
+      ?'<button class="slot-clear" onclick="clearSlot('+i+')" aria-label="Limpar">✕</button>'
+      :'<div style="width:10px;height:10px;border-radius:50%;background:'+(slotData[i].color||'#888')+';flex-shrink:0"></div>'}
+  </div>`;
+}
+
+function onSlotInput(i,val){
+  slotData[i].name=val;slotData[i].id=null;slotData[i].isNew=true;
+  const dd=document.getElementById('sdd-'+i);
+  if(!val.trim()){dd.innerHTML='';dd.classList.remove('open');updateSlotStyle(i);checkS2Ready();return;}
+  const matches=players.filter(p=>p.name.toLowerCase().includes(val.toLowerCase())&&!slotData.some((s,j)=>j!==i&&s.id===p.id)).slice(0,6);
+  if(!matches.length){dd.innerHTML='';dd.classList.remove('open');updateSlotStyle(i);checkS2Ready();return;}
+  dd.innerHTML=matches.map(p=>`<div class="slot-dd-item" onmousedown="selectExistingPlayer(${i},${p.id})">
+    <div style="width:20px;height:20px;border-radius:50%;background:${p.color};display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.65rem;color:#0a0a0c">${p.name[0]}</div>
+    <span>${p.name}</span>
+  </div>`).join('');
+  dd.classList.add('open');
+  updateSlotStyle(i);checkS2Ready();
+}
+
+function onSlotKey(e,i){
+  if(e.key==='Enter'){
+    closeSlotDD(i);
+    // Move to next slot
+    const next=document.getElementById('sinp-'+(i+1));if(next)next.focus();
+  }
+}
+
+function openSlotDD(i){
+  const val=slotData[i].name;if(val)onSlotInput(i,val);
+}
+
+function closeSlotDD(i){
+  setTimeout(()=>{
+    const dd=document.getElementById('sdd-'+i);if(dd)dd.classList.remove('open');
+  },150);
+}
+
+function selectExistingPlayer(i,pid){
+  const p=players.find(pl=>pl.id===pid);if(!p)return;
+  slotData[i]={id:p.id,name:p.name,color:p.color,isNew:false};
+  const inp=document.getElementById('sinp-'+i);
+  if(inp)inp.value=p.name;
+  const dd=document.getElementById('sdd-'+i);if(dd){dd.innerHTML='';dd.classList.remove('open');}
+  updateSlotStyle(i);checkS2Ready();
+  // Move focus to next empty slot
+  const nextEmpty=slotData.findIndex((s,j)=>j>i&&!s.name.trim());
+  if(nextEmpty>=0){const nxt=document.getElementById('sinp-'+nextEmpty);if(nxt)nxt.focus();}
+}
+
+function clearSlot(i){
+  slotData[i]={id:null,name:'',color:COLORS[Math.floor(Math.random()*COLORS.length)],isNew:false};
+  const slot=document.getElementById('slot-'+i);
+  if(slot)slot.outerHTML=buildSlotHTML(i);
+  document.getElementById('sinp-'+i)?.focus();
+  checkS2Ready();
+}
+
+function updateSlotStyle(i){
+  const slot=document.getElementById('slot-'+i);if(!slot)return;
+  const filled=slotData[i].name.trim().length>0;
+  slot.className='player-slot'+(filled?' filled':'');
+}
+
+function checkS2Ready(){
+  const filled=slotData.filter(s=>s.name.trim()).length;
+  const nb=document.getElementById('s2-next');
+  nb.style.display=filled>=2?'flex':'none';
+  if(filled>=2)nb.textContent='Jogar com '+filled+' Jogador'+(filled>1?'es':'')+' →';
+}
+
+// ═══ OVERRIDE setupNext to handle new flow ═══
+const _origSetupNext=window.setupNext||function(){};
+function setupNext(step){
+  if(step===2){
+    if(!document.getElementById('s1-name').value.trim()){toast('Digite um nome para a mesa','red');return;}
+    document.getElementById('setup-s1').style.display='none';
+    document.getElementById('setup-s2').style.display='block';
+    setHdr('Adicionar Jogadores',true);
+    document.getElementById('s2-title').textContent='Quem vai jogar?';
+    document.getElementById('s2-sub').textContent=setupPlayerCount+' jogadores';
+    buildSlots();
+  }
+  if(step===3){
+    // Register new players and collect ids
+    const toAdd=slotData.filter(s=>s.name.trim());
+    if(toAdd.length<2){toast('Preencha ao menos 2 jogadores','red');return;}
+    setupSelectedIds=[];
+    toAdd.forEach(s=>{
+      if(s.id){setupSelectedIds.push(s.id);}
+      else if(s.name.trim()){
+        // Check if exists
+        const existing=players.find(p=>p.name.toLowerCase()===s.name.trim().toLowerCase());
+        if(existing){setupSelectedIds.push(existing.id);}
+        else{
+          const np={id:Date.now()+Math.random(),name:s.name.trim(),color:s.color};
+          players.push(np);setupSelectedIds.push(np.id);
+        }
+      }
+    });
+    sv();
+    const name=document.getElementById('s1-name').value.trim();
+    const mesa={id:Date.now(),name,decks:setupDecks,playerIds:[...setupSelectedIds],stats:{},wise:false,varQty:false};
+    mesas.push(mesa);sv();activeMesa=mesa.id;screenStack=[];
+    renderTableScreen();newGame();toast(name+' criada! Jogo iniciado ✓');
+  }
+}
+
+// ═══ RULES ═══
+const RULES_DATA={"original":"<div class=\"pg-eyebrow\" style=\"color:var(--accent)\">Regra Original</div>\n<h2 class=\"pg-title\" style=\"font-size:1.6rem\">Presidente Clássico</h2>\n<p class=\"pg-sub\">A versão base do jogo</p>\n\n<div class=\"rules-section\">\n  <h3 class=\"rules-h2\">🎯 Objetivo</h3>\n  <div class=\"rules-card\"><p class=\"rules-p\">Seja o <strong class=\"hl-gold\">primeiro a jogar todas as cartas</strong> e torne-se o <strong class=\"hl-gold\">Presidente</strong>. O último é o <strong class=\"hl-red\">Scum</strong>.</p></div>\n</div>\n\n<div class=\"rules-section\">\n  <h3 class=\"rules-h2\">🃏 Hierarquia (do menor ao maior)</h3>\n  <div class=\"rules-card\">\n    <div class=\"rank-strip\">\n      <div class=\"rank-chip low\">3</div><div class=\"rank-arrow\">›</div>\n      <div class=\"rank-chip\">4</div><div class=\"rank-arrow\">›</div>\n      <div class=\"rank-chip\">5</div><div class=\"rank-arrow\">›</div>\n      <div class=\"rank-chip\">6</div><div class=\"rank-arrow\">›</div>\n      <div class=\"rank-chip\">7</div><div class=\"rank-arrow\">›</div>\n      <div class=\"rank-chip\">8</div><div class=\"rank-arrow\">›</div>\n      <div class=\"rank-chip\">9</div><div class=\"rank-arrow\">›</div>\n      <div class=\"rank-chip\">10</div><div class=\"rank-arrow\">›</div>\n      <div class=\"rank-chip\">J</div><div class=\"rank-arrow\">›</div>\n      <div class=\"rank-chip\">Q</div><div class=\"rank-arrow\">›</div>\n      <div class=\"rank-chip\">K</div><div class=\"rank-arrow\">›</div>\n      <div class=\"rank-chip\">A</div><div class=\"rank-arrow\">›</div>\n      <div class=\"rank-chip high\">2</div>\n    </div>\n    <p class=\"rules-note\">O <strong class=\"hl-gold\">2 é a carta mais forte</strong> — limpa a mesa automaticamente.</p>\n  </div>\n</div>\n\n<div class=\"rules-section\">\n  <h3 class=\"rules-h2\">▶ Como Jogar</h3>\n  <div class=\"rules-steps\">\n    <div class=\"rules-step\"><div class=\"step-num\">1</div><div class=\"step-body\"><div class=\"step-title\">Distribuir as cartas</div><p class=\"step-desc\">Distribua todas as cartas igualmente. Se sobrar, remova antes de distribuir.</p></div></div>\n    <div class=\"rules-step\"><div class=\"step-num\">2</div><div class=\"step-body\"><div class=\"step-title\">Começar</div><p class=\"step-desc\">Quem tem o <strong>3 de ouros</strong> começa (ou o Scum da rodada anterior). Jogo segue no sentido horário.</p></div></div>\n    <div class=\"rules-step\"><div class=\"step-num\">3</div><div class=\"step-body\"><div class=\"step-title\">Jogar ou passar</div><p class=\"step-desc\">Jogue uma carta <strong>maior</strong> que a anterior ou <strong>passe</strong>. Quem passa, fica fora da rodada.</p></div></div>\n    <div class=\"rules-step\"><div class=\"step-num\">4</div><div class=\"step-body\"><div class=\"step-title\">Nova rodada</div><p class=\"step-desc\">Quando todos passam, o vencedor recolhe as cartas e <strong>inicia nova rodada</strong> com qualquer carta.</p></div></div>\n    <div class=\"rules-step\"><div class=\"step-num\">5</div><div class=\"step-body\"><div class=\"step-title\">Fim do jogo</div><p class=\"step-desc\">Primeiro a jogar a última carta = <strong class=\"hl-gold\">Presidente</strong>. Último = <strong class=\"hl-red\">Scum</strong>.</p></div></div>\n  </div>\n</div>\n\n<div class=\"rules-section\">\n  <h3 class=\"rules-h2\">🔥 Combos</h3>\n  <div class=\"rules-card\">\n    <div class=\"combo-grid\">\n      <div class=\"combo-chip\"><span class=\"combo-label\">Simples</span><span class=\"combo-ex\">1 carta</span></div>\n      <div class=\"combo-chip accent\"><span class=\"combo-label\" style=\"color:var(--accent)\">Par</span><span class=\"combo-ex\">2 iguais</span></div>\n      <div class=\"combo-chip blue\"><span class=\"combo-label\" style=\"color:var(--blue)\">Trio</span><span class=\"combo-ex\">3 iguais</span></div>\n      <div class=\"combo-chip purple\"><span class=\"combo-label\" style=\"color:var(--purple)\">Quadra</span><span class=\"combo-ex\">4 iguais = Revolução!</span></div>\n    </div>\n    <p class=\"rules-note\">Par só bate par, trio só bate trio. A <strong>Quadra</strong> inverte a hierarquia (Revolução).</p>\n  </div>\n</div>\n\n<div class=\"rules-section\">\n  <h3 class=\"rules-h2\">🏆 Pontuação</h3>\n  <div class=\"rules-card\">\n    <div class=\"pts-table\">\n      <div class=\"pts-tr\"><div class=\"pts-td\"><span class=\"pos-badge\">👑 Presidente (1º)</span></div><div class=\"pts-td pts-right pts-val gold\">+6</div></div>\n      <div class=\"pts-tr\"><div class=\"pts-td\"><span class=\"pos-badge\">🥈 Vice (2º)</span></div><div class=\"pts-td pts-right pts-val blue\">+4</div></div>\n      <div class=\"pts-tr\"><div class=\"pts-td\"><span class=\"pos-badge\">🟡 Meio</span></div><div class=\"pts-td pts-right pts-val green\">+2</div></div>\n      <div class=\"pts-tr\"><div class=\"pts-td\"><span class=\"pos-badge\">⚪ Penúltimo</span></div><div class=\"pts-td pts-right pts-val muted\">+1</div></div>\n      <div class=\"pts-tr\"><div class=\"pts-td\"><span class=\"pos-badge\">💀 Scum</span></div><div class=\"pts-td pts-right pts-val red\">−1 (mín. 0)</div></div>\n    </div>\n  </div>\n</div>","wise":"<div class=\"pg-eyebrow\" style=\"color:var(--purple)\">Variação</div>\n<h2 class=\"pg-title\" style=\"font-size:1.6rem\">Wise — Ás no Topo</h2>\n<p class=\"pg-sub\">O Ás substitui o 2 como carta mais forte</p>\n\n<div class=\"rules-section\">\n  <div class=\"rules-highlight purple\">\n    <div class=\"rh-icon\">♠</div>\n    <div><div class=\"rh-title\">O que muda?</div>\n    <p class=\"rh-desc\">Nesta variação, o <strong class=\"hl-purple\">Ás (A) é a carta mais forte</strong>. O <strong>2 passa a ser a carta mais fraca</strong> — abaixo até do 3.</p></div>\n  </div>\n</div>\n\n<div class=\"rules-section\">\n  <h3 class=\"rules-h2\">🃏 Nova Hierarquia</h3>\n  <div class=\"rules-card\">\n    <div class=\"rank-strip\">\n      <div class=\"rank-chip\" style=\"color:var(--text3);border-color:var(--border2)\">2</div><div class=\"rank-arrow\">›</div>\n      <div class=\"rank-chip low\">3</div><div class=\"rank-arrow\">›</div>\n      <div class=\"rank-chip\">4</div><div class=\"rank-arrow\">›</div>\n      <div class=\"rank-chip\">5</div><div class=\"rank-arrow\">›</div>\n      <div class=\"rank-chip\">6</div><div class=\"rank-arrow\">›</div>\n      <div class=\"rank-chip\">7</div><div class=\"rank-arrow\">›</div>\n      <div class=\"rank-chip\">8</div><div class=\"rank-arrow\">›</div>\n      <div class=\"rank-chip\">9</div><div class=\"rank-arrow\">›</div>\n      <div class=\"rank-chip\">10</div><div class=\"rank-arrow\">›</div>\n      <div class=\"rank-chip\">J</div><div class=\"rank-arrow\">›</div>\n      <div class=\"rank-chip\">Q</div><div class=\"rank-arrow\">›</div>\n      <div class=\"rank-chip\">K</div><div class=\"rank-arrow\">›</div>\n      <div class=\"rank-chip high\">A</div>\n    </div>\n    <p class=\"rules-note\">O <strong class=\"hl-purple\">Ás limpa a mesa</strong> e inicia nova rodada. O 2 é jogado normalmente, mas como a carta mais fraca.</p>\n  </div>\n</div>\n\n<div class=\"rules-section\">\n  <h3 class=\"rules-h2\">📋 Resto das regras</h3>\n  <div class=\"rules-card\"><p class=\"rules-p\">Tudo o mais permanece igual à <strong>Regra Original</strong> — combos, pontuação, sentido do jogo, revolução com Quadra, etc. Apenas a posição do 2 e do A na hierarquia muda.</p></div>\n</div>\n\n<div class=\"rules-section\">\n  <h3 class=\"rules-h2\">⚙ Como ativar</h3>\n  <div class=\"rules-card\"><p class=\"rules-p\">Acesse a aba <strong>Config</strong> da mesa e ative o toggle <em>\"Wise — Ás como carta mais alta\"</em>. Fica salvo e vale para todos os jogos daquela mesa.</p></div>\n</div>","varqty":"<div class=\"pg-eyebrow\" style=\"color:var(--blue)\">Variação</div>\n<h2 class=\"pg-title\" style=\"font-size:1.6rem\">Quantidade Variável</h2>\n<p class=\"pg-sub\">A quantidade de cartas pode aumentar durante a rodada</p>\n\n<div class=\"rules-section\">\n  <div class=\"rules-highlight blue\">\n    <div class=\"rh-icon\">⬆️</div>\n    <div><div class=\"rh-title\">A regra central</div>\n    <p class=\"rh-desc\">Um jogador pode jogar <strong>mais cartas do que o líder da rodada</strong>. A partir daí, <strong>todos são obrigados a jogar essa quantidade</strong> — ou maior — até a rodada acabar.</p></div>\n  </div>\n</div>\n\n<div class=\"rules-section\">\n  <h3 class=\"rules-h2\">📌 Exemplo</h3>\n  <div class=\"rules-steps\">\n    <div class=\"rules-step\"><div class=\"step-num\">1</div><div class=\"step-body\"><div class=\"step-title\">Jogador 1 joga um 3 simples</div><p class=\"step-desc\">A rodada começa como simples — cada um deve jogar uma carta maior.</p></div></div>\n    <div class=\"rules-step\"><div class=\"step-num\">2</div><div class=\"step-body\"><div class=\"step-title\">Jogador 2 joga <strong>dois 4s</strong></div><p class=\"step-desc\">O Jogador 2 aumenta a quantidade para par. A partir daqui, todos precisam jogar <strong>dois ou mais cartas</strong>.</p></div></div>\n    <div class=\"rules-step\"><div class=\"step-num\">3</div><div class=\"step-body\"><div class=\"step-title\">Próximos jogadores</div><p class=\"step-desc\">Jogador 3 precisa jogar um par maior (ex: par de 6). Não pode voltar a jogar simples.</p></div></div>\n    <div class=\"rules-step\"><div class=\"step-num\">4</div><div class=\"step-body\"><div class=\"step-title\">Regra de grandeza mantida</div><p class=\"step-desc\">Sempre deve ser <strong>maior</strong> que a jogada anterior, respeitando a hierarquia normal das cartas.</p></div></div>\n  </div>\n</div>\n\n<div class=\"rules-section\">\n  <h3 class=\"rules-h2\">⚠ Regras importantes</h3>\n  <div class=\"rules-card\">\n    <div class=\"pts-table\">\n      <div class=\"pts-tr\"><div class=\"pts-td\">Pode <strong>aumentar</strong> a quantidade?</div><div class=\"pts-td pts-right\" style=\"color:var(--green);font-weight:700\">✓ Sim</div></div>\n      <div class=\"pts-tr\"><div class=\"pts-td\">Pode <strong>diminuir</strong> a quantidade?</div><div class=\"pts-td pts-right\" style=\"color:var(--red);font-weight:700\">✗ Não</div></div>\n      <div class=\"pts-tr\"><div class=\"pts-td\">A quantidade reseta a cada rodada?</div><div class=\"pts-td pts-right\" style=\"color:var(--green);font-weight:700\">✓ Sim</div></div>\n    </div>\n  </div>\n</div>\n\n<div class=\"rules-section\">\n  <h3 class=\"rules-h2\">⚙ Como ativar</h3>\n  <div class=\"rules-card\"><p class=\"rules-p\">Acesse a aba <strong>Config</strong> da mesa e ative <em>\"Quantidade variável\"</em>. Pode ser combinado com a variação Wise.</p></div>\n</div>","faq":"<div class=\"pg-eyebrow\" style=\"color:var(--green)\">Perguntas Frequentes</div>\n<h2 class=\"pg-title\" style=\"font-size:1.6rem\">FAQ</h2>\n<p class=\"pg-sub\">Dúvidas comuns respondidas</p>\n\n<div class=\"faq-list\">\n  <details class=\"faq-item\"><summary class=\"faq-q\">Posso jogar qualquer carta para começar uma rodada?</summary><div class=\"faq-a\">Sim. Quem ganhou a rodada anterior pode iniciar com <strong>qualquer carta ou combo</strong>.</div></details>\n  <details class=\"faq-item\"><summary class=\"faq-q\">Se passei, posso jogar depois na mesma rodada?</summary><div class=\"faq-a\">Não. Uma vez que você passa, <strong>fica fora daquela rodada</strong> até ela terminar.</div></details>\n  <details class=\"faq-item\"><summary class=\"faq-q\">O naipe importa?</summary><div class=\"faq-a\">No jogo base, <strong>não</strong>. Só o valor da carta importa.</div></details>\n  <details class=\"faq-item\"><summary class=\"faq-q\">O que o Presidente faz na próxima rodada?</summary><div class=\"faq-a\">O Presidente tem direito de <strong>trocar suas 2 piores cartas</strong> pelas 2 melhores do Scum antes de começar.</div></details>\n  <details class=\"faq-item\"><summary class=\"faq-q\">O 2 pode ser batido (regra original)?</summary><div class=\"faq-a\">No jogo base, <strong>não</strong> — o 2 limpa automaticamente a mesa.</div></details>\n  <details class=\"faq-item\"><summary class=\"faq-q\">Na variação Wise, o Ás limpa a mesa?</summary><div class=\"faq-a\"><strong>Sim</strong> — o Ás assume o papel do 2 e limpa a mesa automaticamente.</div></details>\n  <details class=\"faq-item\"><summary class=\"faq-q\">Wise e Quantidade Variável podem ser usados juntos?</summary><div class=\"faq-a\"><strong>Sim!</strong> Ative ambas as variações em Config. Funcionam de forma independente.</div></details>\n  <details class=\"faq-item\"><summary class=\"faq-q\">Quantos baralhos usar?</summary><div class=\"faq-a\">Use a <strong>calculadora da tela de criação de mesa</strong>. Em geral: 1 baralho para até 5 jogadores, 2 para 6–9.</div></details>\n</div>"};
+const RULE_ORDER=["original","wise","varqty","faq"];
+const RULE_LABELS={"original":"Regra Original","wise":"Wise","varqty":"Qtd. Variável","faq":"FAQ"};
+let currentRule=null;
+
+function renderRulesScreen(){
+  setHdr('Regras',false);show('rules');setBottomNav('rules');updateBnavActive('rules');
+  backToRulesHome();
+}
+
+function backToRulesHome(){
+  document.getElementById('rules-home').style.display='block';
+  document.getElementById('rules-detail').style.display='none';
+  currentRule=null;
+}
+
+function showRule(key){
+  currentRule=key;
+  document.getElementById('rules-home').style.display='none';
+  document.getElementById('rules-detail').style.display='block';
+  document.getElementById('rules-detail-body').innerHTML=RULES_DATA[key]||'';
+  const idx=RULE_ORDER.indexOf(key);
+  const prevKey=RULE_ORDER[(idx-1+RULE_ORDER.length)%RULE_ORDER.length];
+  const nextKey=RULE_ORDER[(idx+1)%RULE_ORDER.length];
+  document.getElementById('rules-prev-btn').textContent='← '+RULE_LABELS[prevKey];
+  document.getElementById('rules-next-btn').textContent=RULE_LABELS[nextKey]+' →';
+  document.querySelector('.content').scrollTop=0;
+}
+
+function nextRule(){
+  const idx=RULE_ORDER.indexOf(currentRule);
+  showRule(RULE_ORDER[(idx+1)%RULE_ORDER.length]);
+}
+function prevRule(){
+  const idx=RULE_ORDER.indexOf(currentRule);
+  showRule(RULE_ORDER[(idx-1+RULE_ORDER.length)%RULE_ORDER.length]);
+}
+
+// ═══ EXPORT CSV ═══
+function exportCSV(){
+  const m=mesas.find(m=>m.id===activeMesa);if(!m)return;
+  const mg=games.filter(g=>g.mesaId===activeMesa);
+  if(!mg.length){toast('Nenhum jogo para exportar','red');return;}
+  const stats=m.stats||{};
+  const ps=m.playerIds.map(id=>players.find(p=>p.id===id)).filter(Boolean);
+
+  let csv='President Club — '+m.name+'\n\n';
+  // Leaderboard
+  csv+='LEADERBOARD\n';
+  csv+='Pos,Jogador,Jogos,Presidencias,Win%,Pontos\n';
+  const sorted=[...ps].map(p=>{const s=stats[p.id]||{games:0,wins:0,points:0};return{...p,...s};}).sort((a,b)=>b.points-a.points||b.wins-a.wins);
+  sorted.forEach((p,i)=>{
+    const wr=p.games?Math.round(p.wins/p.games*100):0;
+    csv+=`${i+1},"${p.name}",${p.games},${p.wins},${wr}%,${p.points}\n`;
+  });
+
+  // Games
+  csv+='\nJOGOS\n';
+  csv+='#,Data,Rodadas,'+ps.map(p=>'"'+p.name+'"').join(',')+',Variações\n';
+  mg.forEach((g,i)=>{
+    const total=g.playerIds.length;
+    const cells=ps.map(p=>{
+      const pos=g.finishOrder.indexOf(p.id);
+      if(pos===-1)return'—';
+      const info=posName(pos,total);
+      return '"'+info.n+' ('+ptsStr(pos,total)+'pt)"';
+    });
+    const vars=[(g.wise?'Wise':''),(g.varQty?'VarQty':'')].filter(Boolean).join('+');
+    csv+=`${mg.length-i},"${fmtDT(g.date)}",${g.rounds.length},${cells.join(',')},"${vars||'—'}"\n`;
+  });
+
+  // Per player
+  ps.forEach(p=>{
+    csv+='\nJOGADOR: '+p.name+'\n';
+    csv+='Jogo,Data,Posição,Pontos,Rodadas ganhas\n';
+    mg.forEach((g,i)=>{
+      const pos=g.finishOrder.indexOf(p.id);
+      const info=pos>=0?posName(pos,g.playerIds.length):{n:'—'};
+      const rw=g.rounds.filter(r=>r.winnerId===p.id).length;
+      csv+=`${mg.length-i},"${fmtDT(g.date)}","${info.n}",${pos>=0?pts(pos,g.playerIds.length):0},${rw}\n`;
+    });
+  });
+
+  // Use data URI — works on all mobile browsers without popup blockers
+  try {
+    const bom='\uFEFF'; // UTF-8 BOM for Excel
+    const blob=new Blob([bom+csv],{type:'text/csv;charset=utf-8;'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;
+    a.download='president-'+m.name.replace(/[^a-z0-9]/gi,'-')+'.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    toast('CSV exportado ✓');
+  } catch(e) {
+    // Fallback: data URI
+    const encoded='data:text/csv;charset=utf-8,'+encodeURIComponent('\uFEFF'+csv);
+    const a=document.createElement('a');
+    a.href=encoded;
+    a.download='president-'+m.name.replace(/[^a-z0-9]/gi,'-')+'.csv';
+    document.body.appendChild(a);a.click();document.body.removeChild(a);
+    toast('CSV exportado ✓');
+  }
+}
+
+// ═══ EXPORT PDF ═══
+function exportPDF(){
+  const m=mesas.find(m=>m.id===activeMesa);if(!m)return;
+  const mg=games.filter(g=>g.mesaId===activeMesa);
+  if(!mg.length){toast('Nenhum jogo para exportar','red');return;}
+  const stats=m.stats||{};
+  const ps=m.playerIds.map(id=>players.find(p=>p.id===id)).filter(Boolean);
+  const sorted=[...ps].map(p=>{const s=stats[p.id]||{games:0,wins:0,points:0};return{...p,...s};}).sort((a,b)=>b.points-a.points||b.wins-a.wins);
+
+  // PDF always uses high-contrast light palette for print readability
+  const bg='#ffffff';
+  const fg='#0e0e18';       // 19:1 on white
+  const fg2='#444460';      // 6.5:1 on white
+  const bdr='#d0d0e0';
+  const acc='#9a7006';      // 5.2:1 on white — AA
+  const grn='#167a40';      // 5.1:1 on white
+  const red='#b82424';      // 6.2:1 on white
+  const surf='#f4f4f8';
+
+  function row(cells,isHead=false){
+    return '<tr>'+cells.map((c,i)=>{
+      const tag=isHead?'th':'td';
+      return `<${tag} style="padding:8px 12px;border:1px solid ${bdr};font-size:13px;${isHead?'background:'+surf+';font-weight:700;color:'+fg2+';text-transform:uppercase;letter-spacing:.06em;font-size:11px;':''}${i===cells.length-1&&!isHead?'font-weight:700;font-variant-numeric:tabular-nums;':''}">${c}</${tag}>`;
+    }).join('')+'</tr>';
+  }
+
+  // Leaderboard table
+  const lbRows=sorted.map((p,i)=>{
+    const wr=p.games?Math.round(p.wins/p.games*100):0;
+    const medal=i===0?'👑':i===1?'🥈':i===2?'🥉':'';
+    return row([medal+(i+1)+'.',p.name,p.games,p.wins,wr+'%','<strong style="color:'+acc+'">'+p.points+'</strong>']);
+  }).join('');
+
+  // Games summary table
+  const gameRows=mg.slice().reverse().map((g,i)=>{
+    const total=g.playerIds.length;
+    const winner=g.finishOrder[0]?players.find(p=>p.id===g.finishOrder[0])?.name||'?':'—';
+    const scum=g.finishOrder[total-1]?players.find(p=>p.id===g.finishOrder[total-1])?.name||'?':'—';
+    const vars=[(g.wise?'Wise':''),(g.varQty?'VarQty':'')].filter(Boolean).join('+');
+    return row(['#'+(mg.length-i),fmtDT(g.date),g.rounds.length,
+      '<span style="color:'+acc+'">'+winner+'</span>',
+      '<span style="color:'+red+'">'+scum+'</span>',vars||'—']);
+  }).join('');
+
+  // Per-player pages
+  const playerPages=ps.map(p=>{
+    const s=stats[p.id]||{games:0,wins:0,points:0};
+    const wr=s.games?Math.round(s.wins/s.games*100):0;
+    const pRows=mg.slice().reverse().map((g,gi)=>{
+      const pos=g.finishOrder.indexOf(p.id);
+      const info=pos>=0?posName(pos,g.playerIds.length):{n:'—'};
+      const ptv=pos>=0?pts(pos,g.playerIds.length):0;
+      const rw=g.rounds.filter(r=>r.winnerId===p.id).length;
+      const posCol=pos===0?acc:pos===g.finishOrder.length-1?red:fg;
+      return row(['#'+(mg.length-gi),fmtDT(g.date),
+        '<span style="color:'+posCol+'">'+info.n+'</span>',
+        (ptv>=0?'<span style="color:'+grn+'">+'+ptv+'</span>':'<span style="color:'+red+'">'+ptv+'</span>'),
+        rw]);
+    }).join('');
+    return `<div style="page-break-before:always;padding:32px 0">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px">
+        <div style="width:52px;height:52px;border-radius:50%;background:${p.color};display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.3rem;color:#0a0a0c">${p.name[0]}</div>
+        <div>
+          <div style="font-size:1.5rem;font-weight:800;letter-spacing:-.03em">${p.name}</div>
+          <div style="font-size:13px;color:${fg2}">${s.games} jogos · ${s.wins} presidências · ${wr}% win rate · ${s.points} pts</div>
+        </div>
+      </div>
+      <table style="width:100%;border-collapse:collapse;margin-bottom:16px">
+        ${row(['Jogo','Data','Posição','Pts','Rodadas ganhas'],true)}
+        ${pRows}
+      </table>
+    </div>`;
+  }).join('');
+
+  const doc=`<!DOCTYPE html><html><head><meta charset="UTF-8">
+  <title>President Club — ${m.name}</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:${bg};color:${fg};padding:32px;max-width:900px;margin:0 auto;}
+    h1{font-size:2rem;font-weight:800;letter-spacing:-.04em;margin-bottom:4px;}
+    h2{font-size:1.2rem;font-weight:800;letter-spacing:-.02em;margin:32px 0 14px;padding-bottom:8px;border-bottom:2px solid ${acc};}
+    table{width:100%;border-collapse:collapse;}
+    @media print{body{padding:0;} .no-print{display:none;}}
+  </style></head><body>
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">
+    <div style="font-size:2rem;color:${acc}">♠</div>
+    <div><h1>${m.name}</h1><div style="font-size:13px;color:${fg2}">President Club · Relatório exportado em ${new Intl.DateTimeFormat('pt-BR',{dateStyle:'long',timeStyle:'short'}).format(new Date())}</div></div>
+  </div>
+
+  <h2>🏆 Leaderboard</h2>
+  <table>${row(['Pos','Jogador','Jogos','Presidências','Win%','Pontos'],true)}${lbRows}</table>
+
+  <h2>🃏 Resumo dos Jogos (${mg.length})</h2>
+  <table>${row(['#','Data','Rodadas','Presidente','Scum','Variações'],true)}${gameRows}</table>
+
+  ${playerPages}
+
+  <div style="margin-top:40px;padding-top:16px;border-top:1px solid ${bdr};font-size:11px;color:${fg2};text-align:center">
+    Exportado pelo President Club · ${mg.length} jogos · ${ps.length} jogadores
+  </div>
+  <div class="no-print" style="margin-top:24px;text-align:center">
+    <button onclick="window.print()" style="background:${acc};color:#0a0a0c;border:none;border-radius:10px;padding:12px 28px;font-weight:700;font-size:15px;cursor:pointer">🖨 Imprimir / Salvar PDF</button>
+  </div>
+  </body></html>`;
+
+  // Show PDF in overlay modal instead of popup (works on mobile)
+  const overlay=document.createElement('div');
+  overlay.id='pdf-overlay';
+  overlay.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.85);display:flex;flex-direction:column;';
+  const toolbar=document.createElement('div');
+  toolbar.style.cssText='background:#1a1a22;padding:12px 16px;display:flex;align-items:center;gap:10px;flex-shrink:0;border-bottom:1px solid #333;';
+  toolbar.innerHTML=`
+    <span style="color:#e8c547;font-weight:700;font-size:.9rem;flex:1">📄 Relatório — ${m.name}</span>
+    <button onclick="window.print()" style="background:#e8c547;color:#0a0a0c;border:none;border-radius:8px;padding:8px 16px;font-weight:700;font-size:.82rem;cursor:pointer">🖨 Imprimir / PDF</button>
+    <button onclick="document.getElementById('pdf-overlay').remove()" style="background:#333;color:#fff;border:none;border-radius:8px;padding:8px 14px;font-weight:700;font-size:.82rem;cursor:pointer">✕ Fechar</button>`;
+  const frame=document.createElement('iframe');
+  frame.style.cssText='flex:1;border:none;background:#fff;';
+  frame.setAttribute('title','Relatório PDF');
+  overlay.appendChild(toolbar);
+  overlay.appendChild(frame);
+  document.body.appendChild(overlay);
+  // Write into iframe (no popup needed)
+  frame.contentDocument.open();
+  frame.contentDocument.write(doc);
+  frame.contentDocument.close();
+  toast('Relatório gerado ✓');
+}
+
+// ═══ INIT ═══
+activeGame=ld('pz-active',null);
+renderHome();
+updateS1Calc();
+</script>
+</body>
+</html>
